@@ -1,0 +1,20 @@
+.git/
+.idea/
+.commandcode/
+.env
+.env.local
+.neon
+render-env.txt
+android-app/
+screens/
+documentation/
+scripts/
+deploy/
+kinetic_assist/
+Kinetic Assist Android icon/
+Kinetic Assist icon set/
+backend/target/
+backend/.env
+backend/run.log
+*.apk
+*.jar

@@ -149,14 +149,16 @@ Tested on Windows with PostgreSQL 18 and JDK 23; works on any OS with JDK 21+ an
 
 Detailed manual steps and troubleshooting: `documentation/SETUP.md`.
 
-## Deploy the backend + database for free (Render + Neon)
+## Deploy the backend + database for free (Neon + container host)
 
 Host the backend in the cloud so any phone can use the app over the internet:
 
 1. Push this repo to GitHub.
-2. Create a free PostgreSQL database at [Neon](https://neon.tech).
-3. Deploy `render.yaml` as a Blueprint on [Render](https://render.com) (free Docker web service).
-4. Set the backend URL in the Android app (`https://<service>.onrender.com/`) and rebuild.
+2. Create a free PostgreSQL database at [Neon](https://neon.tech) (no card).
+3. Run the backend on a free Docker host — **Back4App Containers** (no card, deploys the root
+   `Dockerfile` from GitHub) or **Render** (`render.yaml` Blueprint; Render may require card
+   verification).
+4. Set the backend URL in the Android app (e.g. `https://<your-container-url>/`) and rebuild.
 
 Full walkthrough, environment variables and troubleshooting: **`documentation/DEPLOY_FREE.md`**.
 

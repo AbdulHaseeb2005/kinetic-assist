@@ -13,10 +13,57 @@ Deploy the Spring Boot backend and PostgreSQL database at no cost:
 
 | File | Purpose |
 |------|---------|
-| `backend/Dockerfile` | Multi-stage Java 21 build (`maven:3.9-eclipse-temurin-21` → `eclipse-temurin:21-jre`) |
+| `Dockerfile` | Root Dockerfile for hosts that deploy the repo as-is (e.g. Back4App); builds `backend/` |
+| `.dockerignore` | Keeps the root build context small (excludes Android, screens, docs, secrets) |
+| `backend/Dockerfile` | Multi-stage Java 21 build for Render / `docker compose` |
 | `backend/.dockerignore` | Keeps `target/`, `.env` and logs out of the image |
 | `render.yaml` | Render Blueprint: Docker web service, health check, env var wiring |
-| `GET /api/health` | Public health endpoint used by Render (`HealthController`) |
+| `GET /api/health` | Public health endpoint (`HealthController`) |
+
+> **Note:** Render now asks new accounts to add a card for verification, and Hugging Face requires
+> PRO for Docker Spaces. For a no-card option use **Back4App Containers** below.
+
+## Back4App Containers (free, no credit card)
+
+Back4App Containers has a free tier (0.25 shared CPU, 256 MB RAM, 100 GB transfer) that deploys a
+Dockerfile straight from GitHub and does not ask for a credit card. The root `Dockerfile` builds the
+backend so no build settings are needed.
+
+1. Sign up at https://containers.back4app.com (GitHub sign-in, no card).
+2. Create a container and connect the GitHub repo `AbdulHaseeb2005/kinetic-assist`, branch `main`
+   (the Dockerfile is at the repo root).
+3. Add the environment variables from `render-env.txt`:
+
+   | Key | Value |
+   |-----|-------|
+   | `DB_URL` | `jdbc:postgresql://<neon-host>/neondb?sslmode=require` |
+   | `DB_USERNAME` | Neon user |
+   | `DB_PASSWORD` | Neon password |
+   | `DEMO_PASSWORD` | e.g. `demo1234` |
+   | `JWT_SECRET` | 32+ char random string |
+   | `APP_SEED_ENABLED` | `true` |
+   | `DDL_AUTO` | `update` |
+   | `JWT_EXPIRATION_HOURS` | `24` |
+
+4. Deploy and open the container URL shown in the dashboard. Verify
+   `https://<container-url>/api/health` returns `{"status":"UP"}`.
+5. Set the Android app's `apiBaseUrl` to `https://<container-url>/` and rebuild.
+
+Free instances may sleep after inactivity; the first request wakes the container. The app's 90 s
+read timeout covers this.
+
+## Zero-account fallback: Cloudflare Quick Tunnel
+
+Works with no signup and no card while your PC is on:
+
+```powershell
+# backend running locally on 8080 (docker compose up -d or scripts\run-backend.ps1)
+winget install --id Cloudflare.cloudflared   # once
+cloudflared tunnel --url http://localhost:8080
+```
+
+Use the printed `https://<random>.trycloudflare.com` URL as `apiBaseUrl`. The URL changes every time
+the tunnel restarts and the PC must stay online.
 
 The backend now binds to `$PORT` when the host provides it (`port: ${PORT:${SERVER_PORT:8080}}` in
 `application.yml`), keeping `SERVER_PORT=8080` for local runs.
