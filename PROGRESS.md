@@ -67,6 +67,13 @@ Prepared for Render (free Docker web service) + Neon (free PostgreSQL):
 
 Status: files ready, backend tests pass; push to GitHub and create the Neon/Render services to go live.
 
+## Easy setup for anyone (public repo)
+
+- `docker compose up --build -d` starts PostgreSQL + backend with seeded demo data and health check.
+- `README.md` rewritten: one-command Docker start, manual setup, Android build/per-device API URL,
+  free cloud deploy pointer, demo accounts, configuration, API overview, troubleshooting.
+- `backend/.env.example` / root `.env.example` document all settings; root `.env` is gitignored.
+
 ## Notes
 
 - Provider earnings count only COMPLETED + PAID requests; pending values are shown separately.

@@ -115,6 +115,8 @@ notifications, no physical-device test, no release signing). See Sections 6, 7 a
 ```
 D:\MAD PROJECT\
 ├── .gitignore
+├── .env.example                       <- optional overrides for docker compose (demo defaults)
+├── docker-compose.yml                 <- one-command local PostgreSQL + backend stack
 ├── render.yaml                        <- Render free Docker web service blueprint
 ├── README.md
 ├── PROGRESS.md
@@ -1211,6 +1213,19 @@ Current value: `http://127.0.0.1:8080/` (USB via `adb reverse`).
 - **Status:** deployment files prepared and backend tests pass; GitHub push, Neon project and
   Render service still require the user's accounts.
 
+### 8.12 Local one-command setup (Docker Compose)
+
+- `docker-compose.yml` (repo root) runs `postgres:17-alpine` (volume `kinetic_pgdata`, health check)
+  and the backend image built from `backend/Dockerfile`; API exposed on `localhost:8080`.
+- Defaults: DB user `kinetic`, password `kinetic_demo_password`, `DEMO_PASSWORD=demo1234`,
+  `APP_SEED_ENABLED=true`. Root `.env.example` documents optional overrides (root `.env` is
+  gitignored). These are local demo values only.
+- `README.md` was rewritten as the user-facing entry point: one-command Docker start, manual setup,
+  Android build + per-device `apiBaseUrl` options (including `-PapiBaseUrl=...` command-line override),
+  free cloud deployment, demo accounts, configuration, API overview, tests and troubleshooting.
+- Docker is **not installed** on the current development machine, so the compose file is
+  unverified locally; the manual PostgreSQL + Spring Boot path remains the verified workflow.
+
 ---
 
 ## 9. Testing and Verification History
@@ -1309,6 +1324,7 @@ No test should be marked passed without evidence; the table above is the evidenc
 
 | Date | Change | Files/Modules Affected | Tests | Result |
 |------|--------|------------------------|-------|--------|
+| 2026-12-22 | Added turnkey local setup for public repo use: `docker-compose.yml` (PostgreSQL 17 + backend), root `.env.example`, `.gitignore` for root `.env`, rewritten user-facing `README.md`, `SETUP.md` notes | `docker-compose.yml`, `.env.example`, `.gitignore`, `README.md`, `documentation/SETUP.md` | Documentation/config only; Docker not installed locally | Prepared |
 | 2026-12-22 | Added free deployment setup (Render + Neon): multi-stage Dockerfile, `.dockerignore`, `render.yaml` Blueprint, public `GET /api/health`, `$PORT` binding, Android OkHttp timeouts raised for free-tier cold starts; full guide in `documentation/DEPLOY_FREE.md` | `backend/Dockerfile`, `backend/.dockerignore`, `render.yaml`, `HealthController.java`, `SecurityConfig.java`, `application.yml`, `ApiClient.java`, `documentation/DEPLOY_FREE.md` | `backend\mvnw.cmd test` 5/5 passed | Prepared |
 | 2026-12-12 | Physical-device run switched from Wi-Fi LAN IP to USB: `apiBaseUrl` → `http://127.0.0.1:8080/`, `adb reverse tcp:8080 tcp:8080`; APK rebuilt and installed on OnePlus CPH2285; USB tunnel verified end-to-end | `android-app/gradle.properties`, `AI_PROJECT_CONTEXT.md` | `assembleDebug` BUILD SUCCESSFUL; install Success; app launched to LoginActivity, no crash; reverse tunnel reachability test passed | Passed |
 | 2026-12-12 | Created persistent AI handover document; inspected actual structure, schema, endpoints, tests; no source changes | `AI_PROJECT_CONTEXT.md` | Documentation inspection only | Complete |

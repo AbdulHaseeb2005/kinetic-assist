@@ -1,5 +1,9 @@
 # Kinetic Assist — Setup
 
+> **Fastest path:** if you have Docker installed, run `docker compose up --build -d` from the repo
+> root and skip to `documentation/DEPLOY_FREE.md` for cloud hosting or straight to the Android build
+> below. The steps here cover a manual machine setup without Docker.
+
 ## 1. Prerequisites
 
 | Tool | Version used | Notes |
@@ -66,7 +70,7 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-The API is available at `http://localhost:8080/api`. Health check: `GET /api/services` requires a token.
+The API is available at `http://localhost:8080/api`. Public health check: `GET http://localhost:8080/api/health` returns `{"status":"UP"}`.
 
 ## 5. Demo data
 
