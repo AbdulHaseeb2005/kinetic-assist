@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#001847", "secondary-container": "#2d6deb", "on-tertiary-container": "#005959", "surface-container": "#efedf0", "on-surface-variant": "#514532", "on-background": "#1b1c1e", "inverse-primary": "#ffba35", "tertiary-fixed": "#80f5f4", "on-surface": "#1b1c1e", "surface-container-high": "#e9e8ea", "primary": "#7e5700", "on-primary-container": "#6b4900", "on-secondary-container": "#fefcff", "tertiary-container": "#5dd4d4", "surface-dim": "#dbd9dc", "surface-bright": "#faf9fb", "on-tertiary-fixed-variant": "#004f50", "surface-container-highest": "#e3e2e4", "primary-container": "#ffb400", "on-error": "#ffffff", "inverse-on-surface": "#f2f0f3", "secondary-fixed-dim": "#b1c5ff", "surface-container-lowest": "#ffffff", "secondary": "#0054cb", "tertiary": "#006a6a", "surface-container-low": "#f5f3f6", "inverse-surface": "#303032", "secondary-fixed": "#dae2ff", "error": "#ba1a1a", "primary-fixed-dim": "#ffba35", "outline": "#847560", "surface-tint": "#7e5700", "surface": "#faf9fb", "on-primary-fixed-variant": "#5f4100", "outline-variant": "#d6c4ac", "on-secondary": "#ffffff", "on-error-container": "#93000a", "error-container": "#ffdad6", "surface-variant": "#e3e2e4", "on-primary": "#ffffff", "primary-fixed": "#ffdeac", "on-tertiary-fixed": "#002020", "background": "#faf9fb", "on-primary-fixed": "#281900", "tertiary-fixed-dim": "#61d8d8", "on-secondary-fixed-variant": "#0040a0", "on-tertiary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-lg": "1.5rem", "space-sm": "0.5rem", "space-xl": "2rem", "gutter-sm": "0.75rem", "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "1rem" }, "fontFamily": { "label-sm": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-lg": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "label-md": ["Inter"], "display-md": ["Inter"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }] } } } }</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-11 px-margin flex items-center justify-between text-on-surface select-none"><span class="font-label-md text-label-md font-semibold tracking-tight">9:41</span><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Go back" class="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Roadside Assistance Logo" class="h-7 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3k0eRBTk6xmuv9qtLLHUNzsuxy5pOo3mYph8-3La4ui_hWa7dDnON07QJ6FRETS1STqqS5pgu2UBMXsiK_G3NWAYlBL1GeqfregEOYafbdr9J3azi_2JCKMAuaaZvaZT5hjGq2ZnUkZYimjFTGe_MSyNlHzHCNKSdMv1SZRtzg4v1Z91tCMpACLyHfq17Dsn_useUAB-emnrD-0R__7S45LKHQGR3eDgHhpWoXCFi"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-1">8. Request Details</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><div class="min-w-[44px] min-h-[44px] flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtSFlluH1O4lFzOeOala80NDXL2kCMd6iAK5EzMz-ZHZ6SW9d4_MfXNWA3caXs3IIzV00f8tUFz2_fJkAznWzatCD-7bJE5v2uVe8WQG8UtnynJ7WOARewj0w5l9ZFoX9n8j0FYv11Q33ypOClwyf4IfXcQrfdliKfilvKg7s6F7EKWt-hHMyp7FY_LSxXr-a5BvkjRZ8IHFyt8AkYWYXDR6ChK1JWBhOjTDas5KQd"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-[108px] pb-safe bg-surface"><div class="flex flex-col w-full pb-8">
+<!-- Subtitle & Guiding Message (Header already hosts the title) -->
+<div class="px-margin pt-space-xs pb-space-sm flex items-center justify-between">
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant font-medium">
+        Tell us more about your vehicle problem
+      </p>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-secondary tracking-wide uppercase mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> Step 2 of 3 • Incident Briefing
+      </span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-label-md text-label-md">
+      85%
+    </div>
+</div>
+<div class="px-margin flex flex-col gap-space-md">
+<!-- 1. Selected Service & Vehicle Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[24px]">build</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Mechanic Assistance</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">directions_car</span>
+            Toyota Corolla <span class="font-semibold text-on-surface tracking-wider">(LEA-1234)</span>
+</p>
+</div>
+</div>
+<button class="text-secondary font-label-lg text-label-lg font-semibold hover:opacity-80 active:scale-95 transition flex-shrink-0 px-2 py-1 rounded-lg" type="button">
+        Change
+      </button>
+</div>
+<!-- 2. Breakdown Condition Section -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">What's the problem?</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tap to pick</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs" id="condition-chip-group">
+<!-- Selected Engine Problem -->
+<button class="condition-chip selected bg-secondary/10 text-secondary p-space-sm rounded-xl text-left flex items-center justify-between transition-all duration-150 shadow-sm" data-selected="true" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-secondary">oil_barrel</span>
+<span class="font-label-lg text-label-lg font-semibold truncate">Engine Problem</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-secondary chip-check" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<!-- Flat Tyre -->
+<button class="condition-chip bg-surface-container-lowest text-on-surface p-space-sm rounded-xl text-left flex items-center justify-between transition-all duration-150 shadow-sm" data-selected="false" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">tire_repair</span>
+<span class="font-label-lg text-label-lg font-medium truncate">Flat Tyre</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 chip-check opacity-0">check_circle</span>
+</button>
+<!-- Battery Dead -->
+<button class="condition-chip bg-surface-container-lowest text-on-surface p-space-sm rounded-xl text-left flex items-center justify-between transition-all duration-150 shadow-sm" data-selected="false" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">electric_bolt</span>
+<span class="font-label-lg text-label-lg font-medium truncate">Battery Dead</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 chip-check opacity-0">check_circle</span>
+</button>
+<!-- Overheating -->
+<button class="condition-chip bg-surface-container-lowest text-on-surface p-space-sm rounded-xl text-left flex items-center justify-between transition-all duration-150 shadow-sm" data-selected="false" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">device_thermostat</span>
+<span class="font-label-lg text-label-lg font-medium truncate">Overheating</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 chip-check opacity-0">check_circle</span>
+</button>
+<!-- Accident -->
+<button class="condition-chip bg-surface-container-lowest text-on-surface p-space-sm rounded-xl text-left flex items-center justify-between transition-all duration-150 shadow-sm" data-selected="false" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">minor_crash</span>
+<span class="font-label-lg text-label-lg font-medium truncate">Accident</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 chip-check opacity-0">check_circle</span>
+</button>
+<!-- Other -->
+<button class="condition-chip bg-surface-container-lowest text-on-surface p-space-sm rounded-xl text-left flex items-center justify-between transition-all duration-150 shadow-sm" data-selected="false" type="button">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">more_horiz</span>
+<span class="font-label-lg text-label-lg font-medium truncate">Other</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant/40 chip-check opacity-0">check_circle</span>
+</button>
+</div>
+</div>
+<!-- 3. Problem Description & Photo Attachment -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-on-surface" for="problem-description">Describe the issue</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Detailed info expedites arrival</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-2">
+<textarea class="w-full bg-surface-container-low text-on-surface rounded-xl p-3 font-body-md text-body-md placeholder:text-on-surface-variant/60 focus:outline-none focus:bg-surface-container-lowest transition-colors resize-none" id="problem-description" placeholder="Describe your vehicle problem..." rows="3">Engine is making a knocking sound and smoke is coming from under the hood when starting...</textarea>
+<!-- Photo Attachment Row -->
+<div class="flex items-center justify-between pt-1">
+<!-- Thumbnail preview of engine -->
+<div class="flex items-center gap-2.5">
+<div class="relative w-12 h-12 rounded-lg overflow-hidden bg-surface-container-high shadow-inner flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A modern Japanese sedan car engine bay under daylight with light smoke rising from the manifold, professional mechanics perspective, sharp detail, muted automotive tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMZNCV5HS-EqrHYHQ2Pxn_4u9lC3DWweFKcj5oKLxiqNx1Pn84hju8Ojsaex_8xnRipMAZTXsC9FbCPTlZIA1L_AwRRjKLLgo_rKLUZGKsK54P1SNL3tM1PYDx9NVe1Y1NeZvrXnu-1FTMUwsK5mmB8ogQuBRVg6X4n-7N7mTEnMTGWzgwp2gUdC22EgxaE8s1RqEqfKnrObVhmzmUMIZDgiPVk027sga5Dz5yzWwB"/>
+<button aria-label="Remove photo" class="absolute top-0.5 right-0.5 w-4 h-4 bg-on-background/70 text-surface rounded-full flex items-center justify-center text-[10px]">
+<span class="material-symbols-outlined text-[12px]">close</span>
+</button>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary text-[14px]" style="font-variation-settings: 'FILL' 1;">check</span>
+                1 photo attached
+              </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">IMG_0842.jpg • 2.4 MB</span>
+</div>
+</div>
+<!-- Add Photo CTA -->
+<button class="h-9 px-3 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-md text-label-md font-semibold flex items-center gap-1.5 transition active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">add_a_photo</span>
+<span>Add more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 4. Location Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-secondary font-label-md text-label-md font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span>Breakdown Location</span>
+</div>
+<button class="text-secondary font-label-lg text-label-lg font-semibold hover:opacity-80 active:scale-95 transition" type="button">
+          Edit Location
+        </button>
+</div>
+<div class="flex flex-col gap-0.5 pl-0.5">
+<p class="font-label-lg text-label-lg font-semibold text-on-surface leading-tight">
+          Blue Area, Jinnah Avenue
+        </p>
+<p class="font-body-md text-body-md text-on-surface-variant truncate">
+          Sector F-6/G-6, Islamabad, Pakistan
+        </p>
+</div>
+<div class="mt-1 flex items-center gap-2 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded-lg w-fit">
+<span class="material-symbols-outlined text-tertiary text-[16px]">my_location</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">GPS Accuracy: <strong class="text-on-surface">Accurate to 5m</strong></span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary ml-0.5"></span>
+</div>
+</div>
+<!-- 5. Booking Summary & Estimate Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Cost &amp; Dispatch Summary</span>
+<span class="bg-primary-container/20 text-on-primary-container px-2.5 py-1 rounded-full font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+          Instant Dispatch Queue
+        </span>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Assistance Category</span>
+<span class="font-medium text-on-surface">Mobile Mechanic</span>
+</div>
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Vehicle Registered</span>
+<span class="font-medium text-on-surface">Corolla (LEA-1234)</span>
+</div>
+<div class="flex items-center justify-between text-body-md font-body-md">
+<span class="text-on-surface-variant">Base Inspection &amp; Diagnostic Fee</span>
+<span class="font-semibold text-on-surface">Rs. 1,500</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex items-start gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary flex-shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm leading-snug">
+          Parts or replacement costs will be quoted post-diagnosis prior to work initiation. No surprise costs.
+        </p>
+</div>
+</div>
+<!-- 6. Main Action Button -->
+<div class="pt-2">
+<button class="w-full h-[52px] bg-primary-container text-on-background rounded-[14px] font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,180,0,0.32)] active:scale-[0.98] transition-transform" id="continue-button" type="button">
+<span>Continue to Location</span>
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-2">
+        A certified technician will confirm dispatch in &lt; 90 seconds
+      </p>
+</div>
+</div>
+</div>
+<script>
+  (function initChips() {
+    const chips = document.querySelectorAll('.condition-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('bg-secondary/10', 'text-secondary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface');
+          const icon = c.querySelector('.material-symbols-outlined:first-child');
+          if (icon) {
+            icon.classList.remove('text-secondary');
+            icon.classList.add('text-on-surface-variant');
+          }
+          const check = c.querySelector('.chip-check');
+          if (check) {
+            check.classList.add('opacity-0');
+            check.classList.remove('text-secondary');
+          }
+          c.setAttribute('data-selected', 'false');
+        });
+
+        // Set active
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+        chip.classList.add('bg-secondary/10', 'text-secondary');
+        const activeIcon = chip.querySelector('.material-symbols-outlined:first-child');
+        if (activeIcon) {
+          activeIcon.classList.remove('text-on-surface-variant');
+          activeIcon.classList.add('text-secondary');
+        }
+        const activeCheck = chip.querySelector('.chip-check');
+        if (activeCheck) {
+          activeCheck.classList.remove('opacity-0');
+          activeCheck.classList.add('text-secondary');
+        }
+        chip.setAttribute('data-selected', 'true');
+      });
+    });
+  })();
+</script></main></body></html>

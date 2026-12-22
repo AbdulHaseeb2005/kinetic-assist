@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/view_app_header" />
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/customerLocationMap"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:orientation="vertical"
+            android:padding="@dimen/margin">
+
+            <TextView
+                android:id="@+id/customerLocationName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Kinetic.Headline" />
+
+            <TextView
+                android:id="@+id/customerLocationAddress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/TextAppearance.Kinetic.BodySmall" />
+
+            <TextView
+                android:id="@+id/customerLocationCoords"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_pill"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="3dp"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/customerLocationOpen"
+                    style="@style/Widget.Kinetic.PrimaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/button_height_secondary"
+                    android:layout_weight="1"
+                    android:text="Open in Maps" />
+
+                <Button
+                    android:id="@+id/customerLocationCall"
+                    style="@style/Widget.Kinetic.SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/button_height_secondary"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="Call customer" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <include layout="@layout/view_loading" />
+</FrameLayout>

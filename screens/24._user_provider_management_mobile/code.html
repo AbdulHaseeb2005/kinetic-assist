@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-fixed": "#281900", "on-surface": "#1b1c1e", "secondary-fixed": "#dae2ff", "surface-container-highest": "#e3e2e4", "on-primary-fixed-variant": "#5f4100", "outline-variant": "#d6c4ac", "on-tertiary-container": "#005959", "surface": "#faf9fb", "error-container": "#ffdad6", "on-secondary": "#ffffff", "tertiary": "#006a6a", "on-secondary-fixed-variant": "#0040a0", "on-surface-variant": "#514532", "outline": "#847560", "error": "#ba1a1a", "primary": "#7e5700", "tertiary-container": "#5dd4d4", "on-secondary-fixed": "#001847", "surface-container-lowest": "#ffffff", "on-background": "#1b1c1e", "inverse-on-surface": "#f2f0f3", "surface-variant": "#e3e2e4", "secondary": "#0054cb", "secondary-container": "#2d6deb", "tertiary-fixed": "#80f5f4", "on-secondary-container": "#fefcff", "primary-fixed-dim": "#ffba35", "surface-dim": "#dbd9dc", "secondary-fixed-dim": "#b1c5ff", "on-error": "#ffffff", "primary-fixed": "#ffdeac", "on-tertiary-fixed-variant": "#004f50", "surface-container": "#efedf0", "on-primary-container": "#6b4900", "surface-container-low": "#f5f3f6", "on-primary": "#ffffff", "surface-bright": "#faf9fb", "surface-tint": "#7e5700", "background": "#faf9fb", "primary-container": "#ffb400", "inverse-surface": "#303032", "tertiary-fixed-dim": "#61d8d8", "on-tertiary": "#ffffff", "inverse-primary": "#ffba35", "on-error-container": "#93000a", "on-tertiary-fixed": "#002020", "surface-container-high": "#e9e8ea" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-md": "1rem", "margin": "1rem", "space-xs": "0.25rem", "space-xl": "2rem", "margin-lg": "1.5rem", "gutter-sm": "0.75rem", "gutter": "1rem", "space-lg": "1.5rem" }, fontFamily: { "body-lg": ["Inter"], "body-md": ["Inter"], "display-lg": ["Inter"], "display-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "label-lg": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }], "display-md": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "700" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "500" }], "label-lg": ["15px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "-0.005em", fontWeight: "600" }], "headline-lg": ["26px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }] } } } };</script><style>@layer base{html,body{width:100vw;min-height:100vh;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Navigation Action" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-secondary rounded-full active:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[24px]">menu</span></button><h1 class="font-headline-md text-headline-md text-on-surface truncate">User And Provider Management</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications or Filter" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-full active:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full bg-surface pt-16 pb-20"><div class="flex flex-col w-full pb-24">
+<!-- Top Android Glance Summary & Quick Stats -->
+<section class="px-margin pt-space-xs pb-space-sm">
+<div class="grid grid-cols-2 gap-space-sm">
+<!-- Total Customers -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Customers</span>
+<div class="w-7 h-7 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-secondary">person</span>
+</div>
+</div>
+<div class="mt-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface">1,250</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary">trending_up</span>
+<span class="font-label-sm text-label-sm text-tertiary">+12.4%</span>
+</div>
+</div>
+</div>
+<!-- Total Providers -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Providers</span>
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed-variant">engineering</span>
+</div>
+</div>
+<div class="mt-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface">85</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-secondary">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">73 On duty</span>
+</div>
+</div>
+</div>
+<!-- Active Users -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Fleet</span>
+<div class="w-7 h-7 rounded-full bg-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-tertiary">bolt</span>
+</div>
+</div>
+<div class="mt-space-xs">
+<span class="font-headline-md text-headline-md text-on-surface">1,180</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">94.4% Rate</span>
+</div>
+</div>
+</div>
+<!-- Pending Verification -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Needs Review</span>
+<div class="w-7 h-7 rounded-full bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-primary">pending_actions</span>
+</div>
+</div>
+<div class="mt-space-xs">
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-md text-headline-md text-on-surface">12</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm">Urgent</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 truncate">8 docs pending</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Segmented Material 3 Tabs -->
+<section class="px-margin my-space-xs">
+<div class="bg-surface-container-high p-1 rounded-full flex items-center shadow-inner">
+<button class="flex-1 py-2 px-3 rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 bg-surface-container-lowest text-secondary shadow-sm" id="tab-customers-btn" onclick="switchView('customers')">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Customers (1,250)</span>
+</button>
+<button class="flex-1 py-2 px-3 rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 text-on-surface-variant hover:text-on-surface" id="tab-providers-btn" onclick="switchView('providers')">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span>Providers (85)</span>
+</button>
+</div>
+</section>
+<!-- Search & Filter Controls -->
+<section class="px-margin space-y-space-sm mt-space-xs">
+<!-- Search Bar -->
+<div class="relative flex items-center">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-12 pl-10 pr-10 bg-surface-container-lowest rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-secondary shadow-sm" id="directory-search" placeholder="Search name, email, phone or ID..." type="text"/>
+<button aria-label="Voice Search" class="absolute right-2.5 w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<!-- Filter Chips Row (Horizontal Scroll) -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar -mx-margin px-margin">
+<button class="px-3.5 py-1.5 rounded-full bg-secondary text-on-secondary font-label-md text-label-md flex items-center gap-1 shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span>All</span>
+<span class="px-1.5 py-0.2 rounded-full bg-on-secondary/20 text-[10px]">1,335</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Active</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Suspended</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm whitespace-nowrap active:scale-95 transition-transform">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Pending Review</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md flex items-center gap-1 shadow-sm whitespace-nowrap">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Filter</span>
+</button>
+</div>
+</section>
+<!-- CUSTOMERS LIST SECTION -->
+<section class="px-margin space-y-space-sm mt-space-md" id="customers-view">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">Customers Directory</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-0.5">
+<span>Recent First</span>
+<span class="material-symbols-outlined text-[14px]">arrow_drop_down</span>
+</span>
+</div>
+<!-- Customer Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden group">
+<div class="flex items-start gap-space-sm">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Close up portrait photograph of young South Asian male professional Haseeb Yasir wearing warm-toned apparel smiling politely with soft morning studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGxIUomXE30xWB77YxNrhZ2G_E7rAAwX_HmY9yKsEYP2j7aDqmeL2VUYCTg3sdgE9QEs85q2YtiSVKrQiOXPH65OnMW1jzdoaUAwloPq4FpyRNrUYYRTKZNt3TZgpGtByrV1M6Jz_2gFZyuvhSxVFXizzDmlnA7uFfQoir5jBLrzwwlHg55gzGiI59SPx3tcIPSlPL6fzOEiV0Pkr28mEgUSOfXqgeay_Tz1BqPxKk"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-tertiary border-2 border-surface-container-lowest" title="Online"></span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Haseeb Yasir</h3>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase shrink-0">USR-001</span>
+</div>
+<!-- Action Dropdown Trigger -->
+<button aria-label="Customer actions" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" onclick="toggleActionMenu('menu-usr-001')">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="space-y-1 mt-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm truncate">
+<span class="material-symbols-outlined text-[14px] text-outline">mail</span>
+<span class="truncate">haseeb@example.com</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[14px] text-outline">call</span>
+<span>+92 300 1234567</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-space-sm pt-space-xs border-t-0">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              Active
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Last rescue: 2h ago</span>
+</div>
+</div>
+</div>
+<!-- Action Context Menu Popover (USR-001) -->
+<div class="hidden absolute top-10 right-4 z-20 w-44 bg-surface-container-lowest rounded-xl shadow-xl p-1 text-on-surface" id="menu-usr-001">
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-surface-container flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>View Profile</span>
+</button>
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-surface-container flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Details</span>
+</button>
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-error-container text-error flex items-center gap-2 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Suspend User</span>
+</button>
+</div>
+</div>
+<!-- Customer Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden group">
+<div class="flex items-start gap-space-sm">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Natural daylight portrait shot of Pakistani urban commuter Ahmed Khan wearing a dark denim jacket with bright natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpkKcr7gtmKexlxn9aYtCPScs9_lN3nH_sO3u4Usc1DMLP_6Mf36J3PH5cPFRNRXvWdhjnOeVvayodszgqILmLVNwkhXwAHM3izFqdPZnqOkH6gmAPTMzw90PCgl6olMPLHnQ3W2SDnx8dfVZDFetJyN5vWrT6qB8OoYxph7hQwsiHKaVofgTbDxb--buvvWX5C5K2EYA3VJoCXPQY3dEvYG-LoO5jIzMXMQ6NeifE"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-tertiary border-2 border-surface-container-lowest" title="Online"></span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Ahmed Khan</h3>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase shrink-0">USR-002</span>
+</div>
+<button aria-label="Customer actions" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" onclick="toggleActionMenu('menu-usr-002')">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="space-y-1 mt-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm truncate">
+<span class="material-symbols-outlined text-[14px] text-outline">mail</span>
+<span class="truncate">ahmed@example.com</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[14px] text-outline">call</span>
+<span>+92 301 1112233</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-space-sm pt-space-xs">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+              Active
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 dispatches completed</span>
+</div>
+</div>
+</div>
+<!-- Action Context Menu Popover (USR-002) -->
+<div class="hidden absolute top-10 right-4 z-20 w-44 bg-surface-container-lowest rounded-xl shadow-xl p-1 text-on-surface" id="menu-usr-002">
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-surface-container flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>View Profile</span>
+</button>
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-surface-container flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Details</span>
+</button>
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-error-container text-error flex items-center gap-2 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Suspend User</span>
+</button>
+</div>
+</div>
+<!-- Customer Card 3 (Suspended) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden group">
+<div class="flex items-start gap-space-sm">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Portrait photo of adult male Usman Ali in outdoor warm sunset backdrop with neutral expression, crisp composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmR-ZscsFH1pVHI-Pedc_GZlD_mqvum7GKsgdzRWThtOFJ3-lxXiRzqxZwtezU9VYhzYpD2VmAp2PWZYSuD9b99PoAtoxjnauaDCzhPrSBCxZ0SrhVmBVovyl-vorcjuBUlMUuqJhSmDxA4BVreJwAJawGe1A6NIgLAk2u1WNbSGhCr1Fs64nySAlXGr2TVRBvDFFBhxBm0mIXExcF4rK-43JhBF7sa6TcxsP6uuvH"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-error border-2 border-surface-container-lowest" title="Suspended"></span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Usman Ali</h3>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tracking-wider uppercase shrink-0">USR-003</span>
+</div>
+<button aria-label="Customer actions" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all" onclick="toggleActionMenu('menu-usr-003')">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="space-y-1 mt-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm truncate">
+<span class="material-symbols-outlined text-[14px] text-outline">mail</span>
+<span class="truncate">usman@example.com</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[14px] text-outline">call</span>
+<span>+92 302 2223344</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-space-sm pt-space-xs">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              Suspended
+            </span>
+<button class="font-label-sm text-label-sm text-secondary hover:underline">Reactivate</button>
+</div>
+</div>
+</div>
+<!-- Action Context Menu Popover (USR-003) -->
+<div class="hidden absolute top-10 right-4 z-20 w-44 bg-surface-container-lowest rounded-xl shadow-xl p-1 text-on-surface" id="menu-usr-003">
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-surface-container flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>View Profile</span>
+</button>
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-surface-container flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="material-symbols-outlined text-[16px]">replay</span>
+<span>Reinstate Account</span>
+</button>
+<button class="w-full px-3 py-2 text-left rounded-lg hover:bg-error-container text-error flex items-center gap-2 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Delete User</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SERVICE PROVIDERS SECTION (Active or Switchable) -->
+<section class="px-margin space-y-space-sm mt-space-md" id="providers-view">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">Field Technicians</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">85 Verified</span>
+</div>
+<button class="font-label-sm text-label-sm text-secondary flex items-center gap-1 hover:underline">
+<span>Manage Fleet</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Provider Card 1: Ali Raza -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-space-sm">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="High resolution portrait of roadside mechanic technician Ali Raza wearing a branded navy work polo shirt outdoors in sunny weather, warm friendly expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNIH42L5x6WUnPQIk6EtGEbiTAqVlP9gi4Wi_lV3gmLJci-qOyZ1s-es6XqWCNeUngYMbf84CwNYaHUEIqRR5apvKWYlkQI_UsosX0FyEjqmSZC9ZrgD11TKtrRXPfHyLbZDmfU64qZlC9gHI0Lrt7tTULn_SXTaSPHWh4FM5T7dg8wjNT8Wp6aPPv46CVXUyXYDLq3B_M8iAZZiXzwJzUMCxqwiySxJak1vhBup2a"/>
+<span class="absolute -bottom-1 -right-1 px-1 rounded bg-surface-container-lowest shadow-sm font-label-sm text-label-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.9
+            </span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Ali Raza</h4>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase">PRV-001</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">build</span>
+<span>Mechanic • Battery Jump</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+                Verified
+              </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Active Duty
+              </span>
+</div>
+</div>
+</div>
+<button aria-label="Provider options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Quick Action Pill Row -->
+<div class="grid grid-cols-2 gap-2 mt-space-sm pt-space-xs border-t border-surface-container/60">
+<button class="py-2 px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px] text-secondary">assignment_ind</span>
+<span>View Log (142)</span>
+</button>
+<button class="py-2 px-3 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>Direct Dispatch</span>
+</button>
+</div>
+</div>
+<!-- Provider Card 2: Bilal Ahmed -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-space-sm">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="Portrait photograph of tow truck driver Bilal Ahmed standing beside yellow emergency tow vehicle, golden hour natural rim lighting, confident pose." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFJs-3gvL0JledhtebbuRKeWIEWK7iDUuCb-5gfhX2SQLwyKpAOPynxwIbL2AQ1XenehYeX2jnI1aLJowOUW_gS9rnQermbY6jsWtu6wV0y1XLymhWiseLNNU5nNA-ti1ckI2LZ3U1Et3qDk-nVkF_p0Kn975sBURU_yXRSUtUWzT0-rrVZpZTqoafSbnQ6NcYFgPLZQZM2TIKJWQgERYbOMFXYE6YJGZgVr9bWLmZ"/>
+<span class="absolute -bottom-1 -right-1 px-1 rounded bg-surface-container-lowest shadow-sm font-label-sm text-label-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.7
+            </span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Bilal Ahmed</h4>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase">PRV-002</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">rv_hookup</span>
+<span>Flatbed Towing • Winch</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+                Verified
+              </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Active Duty
+              </span>
+</div>
+</div>
+</div>
+<button aria-label="Provider options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-space-sm pt-space-xs border-t border-surface-container/60">
+<button class="py-2 px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px] text-secondary">assignment_ind</span>
+<span>View Log (98)</span>
+</button>
+<button class="py-2 px-3 rounded-lg bg-secondary-fixed text-on-secondary-fixed-variant font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>Direct Dispatch</span>
+</button>
+</div>
+</div>
+<!-- Provider Card 3: Usman Malik (Pending Review) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-start gap-space-sm">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover shadow-sm bg-surface-container" data-alt="Close up warm portrait of roadside assistance specialist Usman Malik wearing safety gear with warm ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC-PQSdi5vDVqImYLhk4Q0RNuRqicXTR7Nc5xBDZ7DMCkUToCoHYeG5TPN7lIdEZ7msNaLBwqX8aLJZtJBayOaJSNHXT6GWO9NhKrWfhYBjKJ7mOuSuvCrWLmS30WgFOqHZ0HHZrV_z4u3EVRB_-xPXh4LT3pxiOIKYlC1Jjv8wcSljXypzZbJ8ypQsxFKjkuZwIijzenNcnDJEFy8N3QPjF5zhjJGsrqQpNPVdHrt"/>
+<span class="absolute -bottom-1 -right-1 px-1 rounded bg-surface-container-lowest shadow-sm font-label-sm text-label-sm text-primary flex items-center">
+<span class="material-symbols-outlined text-[12px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+              4.5
+            </span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Usman Malik</h4>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase">PRV-003</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">tire_repair</span>
+<span>Mechanic • Tyre Puncture</span>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                Pending Review
+              </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm">
+                Pending Docs
+              </span>
+</div>
+</div>
+</div>
+<button aria-label="Provider options" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+<!-- Action Verification Buttons -->
+<div class="grid grid-cols-2 gap-2 mt-space-sm pt-space-xs border-t border-surface-container/60">
+<button class="py-2.5 px-3 rounded-lg bg-tertiary text-on-tertiary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Approve Verification</span>
+</button>
+<button class="py-2.5 px-3 rounded-lg bg-surface-container text-error font-label-md text-label-md flex items-center justify-center gap-1.5 active:bg-error-container transition-colors">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Reject Application</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Interactive Add User Bottom Sheet Concept (Collapsed / Accessible via FAB) -->
+<div class="hidden fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm flex items-end" id="add-user-sheet">
+<div class="w-full bg-surface-container-lowest rounded-t-3xl p-margin shadow-2xl space-y-space-md animate-in slide-in-from-bottom duration-300">
+<div class="w-12 h-1.5 bg-surface-container-highest rounded-full mx-auto"></div>
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Add New User</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Create customer account or invite field provider</p>
+</div>
+<button aria-label="Close modal" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container" onclick="toggleAddModal(false)">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Form Segment Toggle -->
+<div class="bg-surface-container p-1 rounded-xl flex items-center">
+<button class="flex-1 py-2 text-center rounded-lg bg-surface-container-lowest text-secondary font-label-md text-label-md shadow-sm" id="type-customer-btn" onclick="setUserFormType('customer')">
+          Customer Account
+        </button>
+<button class="flex-1 py-2 text-center rounded-lg text-on-surface-variant font-label-md text-label-md" id="type-provider-btn" onclick="setUserFormType('provider')">
+          Service Provider
+        </button>
+</div>
+<!-- Form Inputs -->
+<div class="space-y-space-sm">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Full Name</label>
+<input class="w-full h-12 px-3.5 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary shadow-sm" placeholder="e.g. Tariq Mehmood" type="text"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Email Address</label>
+<input class="w-full h-12 px-3.5 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary shadow-sm" placeholder="e.g. tariq@domain.com" type="email"/>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Phone Number</label>
+<input class="w-full h-12 px-3.5 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary shadow-sm" placeholder="+92 300 0000000" type="tel"/>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-space-xs space-y-2">
+<button class="w-full h-13 py-3.5 rounded-xl bg-primary-container text-on-primary-fixed font-headline-sm text-headline-sm font-semibold flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(255,180,0,0.28)] active:scale-98 transition-all" onclick="toggleAddModal(false)">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Save &amp; Provision Account</span>
+</button>
+<button class="w-full py-2.5 rounded-xl bg-surface-container text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors" onclick="toggleAddModal(false)">
+          Cancel
+        </button>
+</div>
+</div>
+</div>
+<!-- Android MD3 Floating Action Button (FAB) -->
+<div class="fixed bottom-20 right-4 z-40">
+<button aria-label="Add user" class="h-14 px-5 rounded-full bg-primary-container text-on-primary-fixed shadow-[0_4px_16px_rgba(255,180,0,0.35)] flex items-center gap-2 hover:opacity-95 active:scale-95 transition-all" onclick="toggleAddModal(true)">
+<span class="material-symbols-outlined text-[24px]">add</span>
+<span class="font-label-lg text-label-lg font-bold">Add User</span>
+</button>
+</div>
+</div>
+<script>
+  function switchView(tab) {
+    const custBtn = document.getElementById('tab-customers-btn');
+    const provBtn = document.getElementById('tab-providers-btn');
+    const custView = document.getElementById('customers-view');
+    const provView = document.getElementById('providers-view');
+
+    if (tab === 'customers') {
+      custBtn.className = "flex-1 py-2 px-3 rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 bg-surface-container-lowest text-secondary shadow-sm";
+      provBtn.className = "flex-1 py-2 px-3 rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 text-on-surface-variant hover:text-on-surface";
+      custView.classList.remove('hidden');
+      provView.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      provBtn.className = "flex-1 py-2 px-3 rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 bg-surface-container-lowest text-secondary shadow-sm";
+      custBtn.className = "flex-1 py-2 px-3 rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-1.5 text-on-surface-variant hover:text-on-surface";
+      provView.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function toggleActionMenu(menuId) {
+    const el = document.getElementById(menuId);
+    if (!el) return;
+    const isHidden = el.classList.contains('hidden');
+    document.querySelectorAll('[id^="menu-usr-"]').forEach(m => m.classList.add('hidden'));
+    if (isHidden) {
+      el.classList.remove('hidden');
+    }
+  }
+
+  function toggleAddModal(open) {
+    const sheet = document.getElementById('add-user-sheet');
+    if (!sheet) return;
+    if (open) {
+      sheet.classList.remove('hidden');
+    } else {
+      sheet.classList.add('hidden');
+    }
+  }
+
+  function setUserFormType(type) {
+    const cBtn = document.getElementById('type-customer-btn');
+    const pBtn = document.getElementById('type-provider-btn');
+    if (type === 'customer') {
+      cBtn.className = 'flex-1 py-2 text-center rounded-lg bg-surface-container-lowest text-secondary font-label-md text-label-md shadow-sm';
+      pBtn.className = 'flex-1 py-2 text-center rounded-lg text-on-surface-variant font-label-md text-label-md';
+    } else {
+      pBtn.className = 'flex-1 py-2 text-center rounded-lg bg-surface-container-lowest text-secondary font-label-md text-label-md shadow-sm';
+      cBtn.className = 'flex-1 py-2 text-center rounded-lg text-on-surface-variant font-label-md text-label-md';
+    }
+  }
+
+  // Close menus on outside tap
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[onclick^="toggleActionMenu"]') && !e.target.closest('[id^="menu-usr-"]')) {
+      document.querySelectorAll('[id^="menu-usr-"]').forEach(m => m.classList.add('hidden'));
+    }
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/80 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-secondary font-label-md"><div class="h-16 flex items-center justify-around px-space-xs"><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-secondary transition-colors gap-0.5" data-path="admin-dashboard" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="font-label-sm text-label-sm">Dashboard</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full transition-colors gap-0.5 text-secondary font-label-md" data-path="user-and-provider-management" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="font-label-sm text-label-sm">Users</span></a><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-secondary transition-colors gap-0.5" data-path="services-management" href="#"><span class="material-symbols-outlined text-[24px]">build_circle</span><span class="font-label-sm text-label-sm">Services</span></a><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-secondary transition-colors gap-0.5" data-path="dispatch-requests" href="#"><span class="material-symbols-outlined text-[24px]">electric_car</span><span class="font-label-sm text-label-sm">Requests</span></a><a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-secondary transition-colors gap-0.5" data-path="admin-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav></body></html>

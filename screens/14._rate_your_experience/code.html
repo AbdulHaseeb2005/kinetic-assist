@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#001847", "secondary-container": "#2d6deb", "on-tertiary-container": "#005959", "surface-container": "#efedf0", "on-surface-variant": "#514532", "on-background": "#1b1c1e", "inverse-primary": "#ffba35", "tertiary-fixed": "#80f5f4", "on-surface": "#1b1c1e", "surface-container-high": "#e9e8ea", "primary": "#7e5700", "on-primary-container": "#6b4900", "on-secondary-container": "#fefcff", "tertiary-container": "#5dd4d4", "surface-dim": "#dbd9dc", "surface-bright": "#faf9fb", "on-tertiary-fixed-variant": "#004f50", "surface-container-highest": "#e3e2e4", "primary-container": "#ffb400", "on-error": "#ffffff", "inverse-on-surface": "#f2f0f3", "secondary-fixed-dim": "#b1c5ff", "surface-container-lowest": "#ffffff", "secondary": "#0054cb", "tertiary": "#006a6a", "surface-container-low": "#f5f3f6", "inverse-surface": "#303032", "secondary-fixed": "#dae2ff", "error": "#ba1a1a", "primary-fixed-dim": "#ffba35", "outline": "#847560", "surface-tint": "#7e5700", "surface": "#faf9fb", "on-primary-fixed-variant": "#5f4100", "outline-variant": "#d6c4ac", "on-secondary": "#ffffff", "on-error-container": "#93000a", "error-container": "#ffdad6", "surface-variant": "#e3e2e4", "on-primary": "#ffffff", "primary-fixed": "#ffdeac", "on-tertiary-fixed": "#002020", "background": "#faf9fb", "on-primary-fixed": "#281900", "tertiary-fixed-dim": "#61d8d8", "on-secondary-fixed-variant": "#0040a0", "on-tertiary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-lg": "1.5rem", "space-sm": "0.5rem", "space-xl": "2rem", "gutter-sm": "0.75rem", "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "1rem" }, "fontFamily": { "label-sm": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-lg": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "label-md": ["Inter"], "display-md": ["Inter"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }] } } } }</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-11 px-margin flex items-center justify-between text-on-surface select-none"><span class="font-label-md text-label-md font-semibold tracking-tight">9:41</span><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Go back" class="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Roadside Assistance Logo" class="h-7 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3k0eRBTk6xmuv9qtLLHUNzsuxy5pOo3mYph8-3La4ui_hWa7dDnON07QJ6FRETS1STqqS5pgu2UBMXsiK_G3NWAYlBL1GeqfregEOYafbdr9J3azi_2JCKMAuaaZvaZT5hjGq2ZnUkZYimjFTGe_MSyNlHzHCNKSdMv1SZRtzg4v1Z91tCMACLyHfq17Dsn_useUAB-emnrD-0R__7S45LKHQGR3eDgHhpWoXCFi"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-1">14. Rate Your Experience</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container active:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="min-w-[44px] min-h-[44px] flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtSFlluH1O4lFzOeOala80NDXL2kCMd6iAK5EzMz-ZHZ6SW9d4_MfXNWA3caXs3IIzV00f8tUFz2_fJkAznWzatCD-7bJE5v2uVe8WQG8UtnynJ7WOARewj0w5l9ZFoX9n8j0FYv11Q33ypOClwyf4IfXcQrfdliKfilvKg7s6F7EKWt-hHMyp7FY_LSxXr-a5BvkjRZ8IHFyt8AkYWYXDR6ChK1JWBhOjTDas5KQd"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-[108px] pb-safe bg-surface"><div class="flex flex-col w-full pb-8 px-4 pt-1 space-y-5">
+<!-- Success Completion Banner -->
+<section class="flex flex-col items-center text-center mt-2 px-2">
+<div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center shadow-sm mb-3">
+<div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600 text-3xl font-bold" style="font-variation-settings: 'FILL' 1, 'wght' 700;">
+          check_circle
+        </span>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-[#17181A] font-bold tracking-tight">
+      Service Completed!
+    </h2>
+<p class="font-body-md text-body-md text-[#6B7280] max-w-xs mt-1">
+      Your vehicle is ready to go. How was your experience?
+    </p>
+</section>
+<!-- Provider Information Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm relative overflow-hidden">
+<div class="flex items-start gap-3.5">
+<div class="relative flex-shrink-0">
+<img class="w-14 h-14 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Professional smiling roadside automotive mechanic named Ali Raza in clean workshop uniform, outdoor bright daytime setting, warm natural lighting, portrait photography, friendly demeanor, ultra-sharp detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCpfC_mMzlSbs47pRyBZ0qoZnGoNcZvjmHRHzgCYTGj4NNg4215RmiAf3RXTQhWqEQg32kHXN1X7zzRvii2-5jfTDMaSovPmmKaF8g-_o6QbEsN-AJMjN91SK9L6b9V4hRZOoebT4GzDnVhU7bqDHIF0aPL563X3KNwwi7npDGHEeaQZ5SNls7T-sxLZWP9SplZxIcp_CZ_hYEDZP1pUz9tpDx1Pgkjvs_oDSmMESm"/>
+<div class="absolute -bottom-1 -right-1 bg-[#2F6FED] text-white rounded-full p-0.5 flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">
+            verified
+          </span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-[#17181A] font-bold truncate">Ali Raza</h3>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#1FA463] flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1FA463] mr-1.5 animate-pulse"></span>
+            Completed
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-[#6B7280] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-[#6B7280]">build</span>
+          Mechanic Assistance
+        </p>
+<div class="flex items-center gap-1.5 mt-2 bg-surface-container-low px-2.5 py-1 rounded-lg w-fit">
+<span class="material-symbols-outlined text-[16px] text-[#2F6FED]">airport_shuttle</span>
+<span class="font-label-sm text-label-sm text-[#17181A] font-semibold tracking-wider">Suzuki Bolan</span>
+<span class="text-[#6B7280] text-xs">•</span>
+<span class="font-label-sm text-label-sm text-[#514532] font-mono font-medium">ICT-1234</span>
+</div>
+</div>
+</div>
+<!-- Metadata breakdown row -->
+<div class="mt-3.5 pt-3 bg-surface-container-lowest flex items-center justify-between text-[#6B7280] font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[16px] text-[#847560]">location_on</span>
+<span class="truncate">F-10 Markaz, Islamabad</span>
+</div>
+<div class="flex items-center gap-1 flex-shrink-0 text-xs text-[#847560] font-medium">
+<span>15 Nov 2026</span>
+</div>
+</div>
+</section>
+<!-- Interactive Rating Card -->
+<section class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm text-center flex flex-col items-center">
+<h3 class="font-headline-sm text-headline-sm text-[#17181A] font-bold mb-3">
+      How would you rate the service?
+    </h3>
+<!-- Stars Row -->
+<div class="flex items-center justify-center gap-2 py-1" id="star-container">
+<button aria-label="1 star" class="star-btn min-w-[48px] min-h-[48px] flex items-center justify-center transition-transform active:scale-90" data-value="1" type="button">
+<span class="material-symbols-outlined text-[38px] text-[#FFB400] drop-shadow-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="2 stars" class="star-btn min-w-[48px] min-h-[48px] flex items-center justify-center transition-transform active:scale-90" data-value="2" type="button">
+<span class="material-symbols-outlined text-[38px] text-[#FFB400] drop-shadow-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="3 stars" class="star-btn min-w-[48px] min-h-[48px] flex items-center justify-center transition-transform active:scale-90" data-value="3" type="button">
+<span class="material-symbols-outlined text-[38px] text-[#FFB400] drop-shadow-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="4 stars" class="star-btn min-w-[48px] min-h-[48px] flex items-center justify-center transition-transform active:scale-90" data-value="4" type="button">
+<span class="material-symbols-outlined text-[38px] text-[#FFB400] drop-shadow-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+<button aria-label="5 stars" class="star-btn min-w-[48px] min-h-[48px] flex items-center justify-center transition-transform active:scale-90" data-value="5" type="button">
+<span class="material-symbols-outlined text-[38px] text-[#FFB400] drop-shadow-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<p class="font-label-lg text-label-lg font-semibold text-[#2F6FED] mt-2 tracking-wide transition-all" id="rating-caption">
+      Excellent (5.0 / 5.0)
+    </p>
+</section>
+<!-- Feedback Chips Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-[#17181A] font-bold">
+        What did you like?
+      </h3>
+<span class="font-label-sm text-label-sm text-[#6B7280]">Select all that apply</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<!-- Chip 1: Selected -->
+<button class="feedback-chip flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all min-h-[44px] bg-[#2F6FED]/10 text-[#2F6FED]" data-selected="true" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Professional Service</span>
+</button>
+<!-- Chip 2: Selected -->
+<button class="feedback-chip flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all min-h-[44px] bg-[#2F6FED]/10 text-[#2F6FED]" data-selected="true" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Quick Response</span>
+</button>
+<!-- Chip 3: Selected -->
+<button class="feedback-chip flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all min-h-[44px] bg-[#2F6FED]/10 text-[#2F6FED]" data-selected="true" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Friendly Provider</span>
+</button>
+<!-- Chip 4: Unselected -->
+<button class="feedback-chip flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all min-h-[44px] bg-surface-container-low text-[#17181A] hover:bg-surface-container" data-selected="false" type="button">
+<span class="material-symbols-outlined text-[18px] opacity-40">add</span>
+<span>Affordable Price</span>
+</button>
+<!-- Chip 5: Unselected -->
+<button class="feedback-chip flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all min-h-[44px] bg-surface-container-low text-[#17181A] hover:bg-surface-container" data-selected="false" type="button">
+<span class="material-symbols-outlined text-[18px] opacity-40">add</span>
+<span>Good Communication</span>
+</button>
+</div>
+</section>
+<!-- Written Review Field -->
+<section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-headline-sm text-headline-sm text-[#17181A] font-bold" for="review-notes">
+        Written Review
+      </label>
+<span class="font-label-sm text-label-sm text-[#847560]">Optional</span>
+</div>
+<div class="relative bg-surface-container-low rounded-xl p-3 focus-within:bg-surface-container-lowest focus-within:shadow-md transition-all">
+<textarea class="w-full bg-transparent resize-none outline-none font-body-md text-body-md text-[#17181A] placeholder:text-[#6B7280]" id="review-notes" maxlength="500" placeholder="Share your experience (optional)..." rows="4"></textarea>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-[#6B7280]">Your review helps other stranded drivers</span>
+<span class="font-label-sm text-label-sm font-medium text-[#847560]" id="char-counter">0 / 500</span>
+</div>
+</div>
+</section>
+<!-- Tip Addition Pill Prompt (Delight Micro-interaction) -->
+<div class="bg-surface-container-low rounded-2xl p-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-[#FFB400]/20 flex items-center justify-center text-[#7e5700]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-[#17181A]">Say thanks with a tip?</p>
+<p class="font-body-sm text-body-sm text-[#6B7280]">100% directly goes to Ali</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1.5 bg-surface-container-lowest text-[#17181A] font-label-sm text-label-sm font-semibold rounded-lg shadow-xs hover:bg-[#FFB400] transition-colors" type="button">
+        Rs. 100
+      </button>
+<button class="px-2.5 py-1.5 bg-surface-container-lowest text-[#17181A] font-label-sm text-label-sm font-semibold rounded-lg shadow-xs hover:bg-[#FFB400] transition-colors" type="button">
+        Rs. 200
+      </button>
+<button class="px-2 py-1.5 bg-surface-container-lowest text-[#2F6FED] font-label-sm text-label-sm font-semibold rounded-lg shadow-xs" type="button">
+        Custom
+      </button>
+</div>
+</div>
+<!-- Interactive Submission State Toast (Hidden initially, triggered via submit button) -->
+<div class="hidden transform transition-all duration-300 rounded-xl bg-emerald-50 p-4 shadow-sm flex items-start gap-3" id="confirmation-banner">
+<div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0 text-[#1FA463]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-lg text-label-lg font-bold text-emerald-950">Thank you for your feedback!</h4>
+<p class="font-body-sm text-body-sm text-emerald-800 mt-0.5">Your review has been submitted successfully.</p>
+</div>
+</div>
+<!-- Submit and Dismiss Action Controls -->
+<div class="pt-2 space-y-2.5">
+<button class="w-full h-[52px] bg-[#FFB400] hover:bg-amber-400 active:bg-amber-500 rounded-xl flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(255,180,0,0.32)] transition-transform active:scale-[0.99]" id="submit-review-btn" type="button">
+<span class="font-headline-sm text-headline-sm font-bold text-[#17181A]">Submit Review</span>
+<span class="material-symbols-outlined text-[20px] text-[#17181A]">arrow_forward</span>
+</button>
+<button class="w-full h-11 flex items-center justify-center font-label-lg text-label-lg text-[#6B7280] hover:text-[#17181A] transition-colors" onclick="history.back()" type="button">
+      Skip for now
+    </button>
+</div>
+</div>
+<script>
+  (function() {
+    // Star Rating Behavior
+    const starButtons = document.querySelectorAll('.star-btn');
+    const ratingCaption = document.getElementById('rating-caption');
+    const captions = [
+      '',
+      'Needs Improvement (1.0 / 5.0)',
+      'Fair (2.0 / 5.0)',
+      'Good (3.0 / 5.0)',
+      'Very Good (4.0 / 5.0)',
+      'Excellent (5.0 / 5.0)'
+    ];
+
+    function updateStars(rating) {
+      starButtons.forEach((btn, index) => {
+        const starIcon = btn.querySelector('span');
+        if (index < rating) {
+          starIcon.style.fontVariationSettings = "'FILL' 1";
+          starIcon.classList.remove('text-[#dbd9dc]');
+          starIcon.classList.add('text-[#FFB400]');
+        } else {
+          starIcon.style.fontVariationSettings = "'FILL' 0";
+          starIcon.classList.remove('text-[#FFB400]');
+          starIcon.classList.add('text-[#dbd9dc]');
+        }
+      });
+      if (ratingCaption && captions[rating]) {
+        ratingCaption.textContent = captions[rating];
+        ratingCaption.className = rating >= 4 
+          ? 'font-label-lg text-label-lg font-semibold text-[#2F6FED] mt-2 tracking-wide' 
+          : 'font-label-lg text-label-lg font-semibold text-[#847560] mt-2 tracking-wide';
+      }
+    }
+
+    starButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.getAttribute('data-value'), 10);
+        updateStars(val);
+      });
+    });
+
+    // Feedback Chip Toggle
+    const chips = document.querySelectorAll('.feedback-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const isSelected = chip.getAttribute('data-selected') === 'true';
+        const iconSpan = chip.querySelector('.material-symbols-outlined');
+        
+        if (isSelected) {
+          chip.setAttribute('data-selected', 'false');
+          chip.className = 'feedback-chip flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all min-h-[44px] bg-surface-container-low text-[#17181A] hover:bg-surface-container';
+          if (iconSpan) {
+            iconSpan.textContent = 'add';
+            iconSpan.className = 'material-symbols-outlined text-[18px] opacity-40';
+          }
+        } else {
+          chip.setAttribute('data-selected', 'true');
+          chip.className = 'feedback-chip flex items-center gap-1.5 px-3.5 py-2 rounded-full font-label-md text-label-md transition-all min-h-[44px] bg-[#2F6FED]/10 text-[#2F6FED]';
+          if (iconSpan) {
+            iconSpan.textContent = 'check';
+            iconSpan.className = 'material-symbols-outlined text-[18px]';
+          }
+        }
+      });
+    });
+
+    // Character Counter
+    const textarea = document.getElementById('review-notes');
+    const counter = document.getElementById('char-counter');
+    if (textarea && counter) {
+      textarea.addEventListener('input', () => {
+        counter.textContent = textarea.value.length + ' / 500';
+      });
+    }
+
+    // Submission Toast Interaction
+    const submitBtn = document.getElementById('submit-review-btn');
+    const banner = document.getElementById('confirmation-banner');
+    if (submitBtn && banner) {
+      submitBtn.addEventListener('click', () => {
+        banner.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-75');
+        submitBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[20px] text-[#17181A] animate-spin">progress_activity</span>
+          <span class="font-headline-sm text-headline-sm font-bold text-[#17181A]">Submitted</span>
+        `;
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  })();
+</script></main></body></html>

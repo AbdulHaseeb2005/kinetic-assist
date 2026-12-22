@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#001847", "secondary-container": "#2d6deb", "on-tertiary-container": "#005959", "surface-container": "#efedf0", "on-surface-variant": "#514532", "on-background": "#1b1c1e", "inverse-primary": "#ffba35", "tertiary-fixed": "#80f5f4", "on-surface": "#1b1c1e", "surface-container-high": "#e9e8ea", "primary": "#7e5700", "on-primary-container": "#6b4900", "on-secondary-container": "#fefcff", "tertiary-container": "#5dd4d4", "surface-dim": "#dbd9dc", "surface-bright": "#faf9fb", "on-tertiary-fixed-variant": "#004f50", "surface-container-highest": "#e3e2e4", "primary-container": "#ffb400", "on-error": "#ffffff", "inverse-on-surface": "#f2f0f3", "secondary-fixed-dim": "#b1c5ff", "surface-container-lowest": "#ffffff", "secondary": "#0054cb", "tertiary": "#006a6a", "surface-container-low": "#f5f3f6", "inverse-surface": "#303032", "secondary-fixed": "#dae2ff", "error": "#ba1a1a", "primary-fixed-dim": "#ffba35", "outline": "#847560", "surface-tint": "#7e5700", "surface": "#faf9fb", "on-primary-fixed-variant": "#5f4100", "outline-variant": "#d6c4ac", "on-secondary": "#ffffff", "on-error-container": "#93000a", "error-container": "#ffdad6", "surface-variant": "#e3e2e4", "on-primary": "#ffffff", "primary-fixed": "#ffdeac", "on-tertiary-fixed": "#002020", "background": "#faf9fb", "on-primary-fixed": "#281900", "tertiary-fixed-dim": "#61d8d8", "on-secondary-fixed-variant": "#0040a0", "on-tertiary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-lg": "1.5rem", "space-sm": "0.5rem", "space-xl": "2rem", "gutter-sm": "0.75rem", "gutter": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-md": "1rem", "margin": "1rem" }, "fontFamily": { "label-sm": ["Inter"], "label-lg": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "headline-lg": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-sm": ["Inter"], "label-md": ["Inter"], "display-md": ["Inter"] }, "fontSize": { "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "display-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }] } } } }</script><style>@layer base { html, body { width: 100%; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } ::-webkit-scrollbar { display: none; } body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-11 px-margin flex items-center justify-between text-on-surface select-none"><span class="font-label-md text-label-md font-semibold tracking-tight">9:41</span><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0 flex-1"><button aria-label="Go back" class="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt="Roadside Assistance Logo" class="h-7 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3k0eRBTk6xmuv9qtLLHUNzsuxy5pOo3mYph8-3La4ui_hWa7dDnON07QJ6FRETS1STqqS5pgu2UBMXsiK_G3NWAYlBL1GeqfregEOYafbdr9J3azi_2JCKMAuaaZvaZT5hjGq2ZnUkZYimjFTGe_MSyNlHzHCNKSdMv1SZRtzg4v1Z91tCMACLyHfq17Dsn_useUAB-emnrD-0R__7S45LKHQGR3eDgHhpWoXCFi"/><h1 class="font-headline-sm text-headline-sm text-on-surface truncate ml-1">9. Confirm Location</h1></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Notifications" class="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container active:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="min-w-[44px] min-h-[44px] flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-highest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtSFlluH1O4lFzOeOala80NDXL2kCMd6iAK5EzMz-ZHZ6SW9d4_MfXNWA3caXs3IIzV00f8tUFz2_fJkAznWzatCD-7bJE5v2uVe8WQG8UtnynJ7WOARewj0w5l9ZFoX9n8j0FYv11Q33ypOClwyf4IfXcQrfdliKfilvKg7s6F7EKWt-hHMyp7FY_LSxXr-a5BvkjRZ8IHFyt8AkYWYXDR6ChK1JWBhOjTDas5KQd"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-[108px] pb-safe bg-surface"><div class="flex flex-col w-full relative">
+<!-- Interactive Map & Controls Area (Upper Section) -->
+<div class="relative w-full h-[380px] overflow-hidden select-none bg-surface-container-low">
+<!-- Stylized Google Maps Vector Presentation of F-10 Markaz, Islamabad -->
+<div class="absolute inset-0 w-full h-full pointer-events-none">
+<svg class="w-full h-full object-cover" preserveaspectratio="xMidYMid slice" viewbox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="parkGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#e8f5e9"></stop>
+<stop offset="100%" stop-color="#c8e6c9"></stop>
+</lineargradient>
+<filter height="140%" id="pinShadow" width="140%" x="-20%" y="-20%">
+<fedropshadow dx="0" dy="4" flood-color="#1b1c1e" flood-opacity="0.25" stddeviation="4"></fedropshadow>
+</filter>
+</defs>
+<!-- Base Map Landscape -->
+<rect fill="#f4f3f0" height="100%" width="100%"></rect>
+<!-- Green Spaces / Parks (Fatima Jinnah Park edge & Sector Parks) -->
+<path d="M -20 -20 L 130 -20 L 90 95 L -20 70 Z" fill="url(#parkGrad)" opacity="0.8"></path>
+<path d="M 280 230 L 390 200 L 420 310 L 290 320 Z" fill="url(#parkGrad)" opacity="0.6"></path>
+<rect fill="#e2f0d9" height="40" rx="6" width="45" x="180" y="30"></rect>
+<!-- Commercial Sector Block (F-10 Markaz Central Square) -->
+<rect fill="#edebe6" height="120" rx="14" stroke="none" width="130" x="135" y="115"></rect>
+<rect fill="#e2e0da" height="45" rx="4" width="50" x="145" y="125"></rect>
+<rect fill="#e2e0da" height="45" rx="4" width="50" x="205" y="125"></rect>
+<rect fill="#e2e0da" height="45" rx="4" width="50" x="145" y="180"></rect>
+<rect fill="#e2e0da" height="45" rx="4" width="50" x="205" y="180"></rect>
+<!-- Secondary Residential Streets -->
+<path d="M 0 50 L 400 40" stroke="#ffffff" stroke-linecap="round" stroke-width="6"></path>
+<path d="M 0 90 L 400 90" stroke="#ffffff" stroke-width="8"></path>
+<path d="M 0 260 L 400 270" stroke="#ffffff" stroke-width="8"></path>
+<path d="M 0 330 L 400 340" stroke="#ffffff" stroke-width="6"></path>
+<path d="M 60 -10 L 70 390" stroke="#ffffff" stroke-width="8"></path>
+<path d="M 330 -10 L 320 390" stroke="#ffffff" stroke-width="8"></path>
+<path d="M 125 40 L 130 350" stroke="#ffffff" stroke-width="5"></path>
+<path d="M 275 40 L 270 350" stroke="#ffffff" stroke-width="5"></path>
+<!-- Major Arterial Avenues (Margalla Rd, Nazim-ud-din Rd) -->
+<!-- Margalla Road (Top Diagonal) -->
+<path d="M -10 18 L 420 18" opacity="0.9" stroke="#ffe082" stroke-linejoin="round" stroke-width="12"></path>
+<path d="M -10 18 L 420 18" opacity="0.6" stroke="#ffffff" stroke-dasharray="8 6" stroke-width="2"></path>
+<!-- Nazim-ud-din Road (Spanning down) -->
+<path d="M 200 -20 L 200 400" stroke="#ffffff" stroke-width="16"></path>
+<path d="M 200 -20 L 200 400" stroke="#fff8e1" stroke-width="12"></path>
+<!-- Street 14 Cross Cut -->
+<path d="M 40 175 L 360 175" stroke="#ffffff" stroke-width="10"></path>
+<!-- Street Labels -->
+<text fill="#78716c" font-family="Inter" font-size="9" font-weight="700" letter-spacing="0.5" x="32" y="14">MARGALLA ROAD</text>
+<text fill="#9e9e9e" font-family="Inter" font-size="8" font-weight="600" transform="rotate(90, 206, 75)" x="206" y="75">NAZIM-UD-DIN RD</text>
+<text fill="#a8a29e" font-family="Inter" font-size="8" font-weight="600" x="45" y="170">STREET 14</text>
+<text fill="#78716c" font-family="Inter" font-size="10" font-weight="700" x="160" y="165">F-10 MARKAZ</text>
+<text fill="#2e7d32" font-family="Inter" font-size="8" font-weight="600" opacity="0.8" x="14" y="65">F-9 Park View</text>
+</svg>
+</div>
+<!-- Floating Top Search Bar Area -->
+<div class="absolute top-3 inset-x-margin z-20 flex flex-col gap-space-xs">
+<div class="w-full bg-surface-container-lowest/95 backdrop-blur-md rounded-xl shadow-md p-1.5 flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">Search Map</p>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none truncate" placeholder="Search address, plaza, sector..." type="text" value="F-10 Markaz, Islamabad"/>
+</div>
+<button aria-label="Clear or voice" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<!-- Quick Context Micro-pill -->
+<div class="self-start px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm shadow-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">GPS Lock Established</span>
+</div>
+</div>
+<!-- Center Draggable Breakdown Pin & Tooltip -->
+<div class="absolute top-[48%] left-1/2 -translate-x-1/2 -translate-y-full z-10 flex flex-col items-center pointer-events-none">
+<!-- Tooltip Bubble -->
+<div class="bg-inverse-surface text-inverse-on-surface px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 mb-1 animate-bounce">
+<span class="material-symbols-outlined text-primary-container text-[16px]">build_circle</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide whitespace-nowrap">Pinned breakdown spot</span>
+</div>
+<!-- Marker Pin with Amber Core and Precision Radar Ring -->
+<div class="relative flex items-center justify-center">
+<!-- Pulse Rings -->
+<span class="absolute w-12 h-12 rounded-full bg-primary-container/30 animate-ping"></span>
+<span class="absolute w-8 h-8 rounded-full bg-secondary-container/20"></span>
+<!-- Physical Pin SVG -->
+<svg class="w-10 h-10 drop-shadow-md text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"></path>
+</svg>
+<div class="absolute top-2 w-3.5 h-3.5 rounded-full bg-primary-container"></div>
+</div>
+<!-- Pin Ground Anchor Point -->
+<div class="w-3 h-1.5 bg-on-surface/30 rounded-full blur-[1px] mt-0.5"></div>
+</div>
+<!-- Floating Right-side Map Controls -->
+<div class="absolute right-margin bottom-6 z-20 flex flex-col items-center gap-space-xs">
+<!-- Recenter GPS Button -->
+<button aria-label="Recenter current GPS" class="w-11 h-11 rounded-full bg-surface-container-lowest text-secondary shadow-md flex items-center justify-center active:scale-95 transition-transform hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+<!-- Zoom In / Zoom Out Segmented Pill -->
+<div class="flex flex-col bg-surface-container-lowest rounded-full shadow-md overflow-hidden">
+<button aria-label="Zoom in" class="w-10 h-10 flex items-center justify-center text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<div class="w-6 h-[1px] bg-surface-container-high self-center"></div>
+<button aria-label="Zoom out" class="w-10 h-10 flex items-center justify-center text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+</div>
+<!-- Layers/Map Style Toggle -->
+<button aria-label="Toggle map view style" class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface-variant shadow-md flex items-center justify-center hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</button>
+</div>
+</div>
+<!-- Subtitle Reassurance Bar -->
+<div class="w-full bg-surface-container-low px-margin py-2 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">assistant_navigation</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Where should we send assistance?</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Step 2 of 4</span>
+</div>
+<!-- Location Confirmation Bottom Sheet / Card -->
+<div class="w-full bg-surface-container-lowest rounded-t-[24px] shadow-[0_-6px_24px_rgba(0,0,0,0.06)] px-margin pt-3 pb-6 flex flex-col gap-space-md z-30">
+<!-- Grabber Handle -->
+<div class="w-10 h-1.5 rounded-full bg-surface-container-highest self-center"></div>
+<!-- Header: Current Location Status & Accuracy Pill -->
+<div class="flex items-center justify-between pt-1">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Your Current Location</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Drag the map or edit text to adjust pin</p>
+</div>
+<!-- Accuracy Badge -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm font-semibold whitespace-nowrap">Accurate to 3m</span>
+</div>
+</div>
+<!-- Address Block Card -->
+<div class="p-space-sm bg-surface-container-low rounded-xl flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg font-bold text-on-surface truncate">F-10 Markaz, Islamabad</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Sector F-10, Islamabad Capital Territory</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg text-secondary font-label-md text-label-md font-semibold hover:bg-secondary-fixed/50 active:bg-secondary-fixed transition-colors flex-shrink-0" type="button">
+        Edit
+      </button>
+</div>
+<!-- Additional Information: Outlined Material 3 Text Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center gap-1.5" for="landmark-input">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">near_me</span>
+        Nearby Landmark (Optional)
+      </label>
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+<input class="w-full h-[48px] bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-xl pl-10 pr-9 border-none shadow-sm placeholder:text-outline focus:outline-none focus:ring-0 transition-all bg-surface-container" id="landmark-input" placeholder="e.g. Near F-10 Markaz Main Road / Shell Pump" type="text" value="Near F-10 Markaz Roundabout, Shell Fuel Station"/>
+<button aria-label="Clear landmark" class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant pl-1">Helps the tow truck or recovery agent spot you instantly</span>
+</div>
+<!-- Vehicle Summary Chip -->
+<div class="flex items-center justify-between px-3 py-2 bg-surface-container rounded-lg">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">directions_car</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">
+          Dispatching for: <strong class="text-on-surface font-semibold">Toyota Corolla (LEA-1234)</strong>
+</span>
+</div>
+<button class="text-secondary font-label-sm text-label-sm font-semibold ml-2 flex-shrink-0" type="button">Change</button>
+</div>
+<!-- Main Action Button -->
+<div class="flex flex-col gap-2 pt-1">
+<button class="w-full h-[52px] bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold rounded-[14px] shadow-[0_4px_14px_rgba(255,180,0,0.32)] active:scale-[0.99] transition-all flex items-center justify-center gap-2 hover:brightness-105" type="button">
+<span>Confirm Breakdown Location</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Under-button Reassurance Note -->
+<div class="flex items-center justify-center gap-1.5 py-1 text-center">
+<span class="material-symbols-outlined text-tertiary text-[16px]">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Certified rapid dispatch patrols alerted within <strong class="text-on-surface font-semibold">2.5 km</strong> radius
+        </span>
+</div>
+</div>
+</div>
+</div></main></body></html>

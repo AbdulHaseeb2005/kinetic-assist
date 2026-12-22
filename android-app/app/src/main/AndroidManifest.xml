@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:name=".KineticAssistApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KineticAssist"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".SplashActivity"
+            android:screenOrientation="user"
+            android:exported="true"
+            android:theme="@style/Theme.KineticAssist">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:screenOrientation="user" android:name=".auth.LoginActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".auth.RegisterActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".auth.ProviderLoginActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".auth.AdminLoginActivity" android:exported="false" />
+
+        <activity android:screenOrientation="user" android:name=".customer.CustomerHomeActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.VehiclesActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.VehicleFormActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.SelectServiceActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.RequestDetailsActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.ConfirmLocationActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.FindingAssistanceActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.TrackRequestActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.RequestHistoryActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.CustomerProfileActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".customer.RateReviewActivity" android:exported="false" />
+
+        <activity android:screenOrientation="user" android:name=".provider.ProviderDashboardActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".provider.IncomingRequestsActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".provider.ProviderRequestDetailsActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".provider.CustomerLocationActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".provider.ManageServicesActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".provider.ProviderProfileActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".provider.ProviderEarningsActivity" android:exported="false" />
+
+        <activity android:screenOrientation="user" android:name=".admin.AdminDashboardActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".admin.AdminUsersActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".admin.AdminServicesActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".admin.AdminRequestsActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".admin.AdminRequestDetailsActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".admin.AdminProfileActivity" android:exported="false" />
+    </application>
+</manifest>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-bright": "#faf9fb", "surface-container-highest": "#e3e2e4", "on-background": "#1b1c1e", "on-tertiary": "#ffffff", "on-secondary": "#ffffff", "surface-dim": "#dbd9dc", "secondary": "#0054cb", "on-primary": "#ffffff", "primary-container": "#ffb400", "tertiary-fixed": "#80f5f4", "secondary-container": "#2d6deb", "error": "#ba1a1a", "primary": "#7e5700", "on-tertiary-fixed-variant": "#004f50", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#001847", "on-surface-variant": "#514532", "secondary-fixed": "#dae2ff", "secondary-fixed-dim": "#b1c5ff", "inverse-surface": "#303032", "error-container": "#ffdad6", "surface-container-high": "#e9e8ea", "surface-tint": "#7e5700", "primary-fixed-dim": "#ffba35", "on-tertiary-fixed": "#002020", "tertiary": "#006a6a", "surface-container-low": "#f5f3f6", "outline": "#847560", "on-primary-fixed": "#281900", "on-surface": "#1b1c1e", "background": "#faf9fb", "inverse-primary": "#ffba35", "on-tertiary-container": "#005959", "on-primary-fixed-variant": "#5f4100", "on-secondary-container": "#fefcff", "tertiary-fixed-dim": "#61d8d8", "on-error": "#ffffff", "surface-container": "#efedf0", "on-primary-container": "#6b4900", "on-secondary-fixed-variant": "#0040a0", "surface-variant": "#e3e2e4", "primary-fixed": "#ffdeac", "outline-variant": "#d6c4ac", "surface": "#faf9fb", "inverse-on-surface": "#f2f0f3", "on-error-container": "#93000a", "tertiary-container": "#5dd4d4" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1rem", "margin-lg": "1.5rem", "space-sm": "0.5rem", "gutter-sm": "0.75rem", "space-xl": "2rem", "space-xs": "0.25rem", "margin": "1rem", "space-md": "1rem", "space-lg": "1.5rem" }, fontFamily: { "headline-sm": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "label-md": ["Inter"], "headline-lg": ["Inter"], "body-sm": ["Inter"], "label-lg": ["Inter"], "label-sm": ["Inter"], "body-lg": ["Inter"], "display-lg": ["Inter"], "display-md": ["Inter"] }, fontSize: { "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col antialiased selection:bg-primary/20"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container text-on-surface transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight select-none">Customer Location</h1></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full relative select-none pb-space-lg">
+<!-- Android Status Bar Shim -->
+<div class="w-full flex items-center justify-between py-1 text-on-surface">
+<span class="font-label-md text-label-md tracking-tight font-semibold">9:41</span>
+<div class="flex items-center gap-1.5 opacity-90">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+<!-- Top Floating Controls Header -->
+<div class="w-full flex items-center justify-between py-space-sm">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Go Back" class="w-10 h-10 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center text-on-surface active:scale-95 transition-transform" onclick="history.back()">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Customer Location</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">REQ-1024 • Dispatch Mode</span>
+</div>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide uppercase">Accepted</span>
+</div>
+</div>
+<!-- Vector Map Viewport Container -->
+<div class="relative w-full h-[360px] rounded-xl overflow-hidden shadow-sm mt-space-xs bg-surface-container">
+<!-- SVG Vector Map for Islamabad Sectors F-10 & G-11 -->
+<svg class="absolute inset-0 w-full h-full object-cover" fill="none" viewbox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+<!-- Sector Blocks & Greenery Background -->
+<rect fill="#e9ecef" height="360" width="400"></rect>
+<!-- F-9 Fatima Jinnah Park Hint / Greenery -->
+<path d="M 280 0 L 400 0 L 400 140 C 350 140, 310 100, 280 0 Z" fill="#d3e3cd"></path>
+<text fill="#52794e" font-family="Inter" font-size="10" font-weight="600" opacity="0.8" x="330" y="55">F-9 Park</text>
+<!-- F-10 Sector Zone -->
+<path d="M 40 20 L 260 20 L 260 170 L 40 170 Z" fill="#f8f9fa" opacity="0.9"></path>
+<text fill="#847560" font-family="Inter" font-size="16" font-weight="700" opacity="0.25" x="130" y="95">SECTOR F-10</text>
+<!-- G-11 Sector Zone -->
+<path d="M 40 190 L 260 190 L 260 340 L 40 340 Z" fill="#f8f9fa" opacity="0.9"></path>
+<text fill="#847560" font-family="Inter" font-size="16" font-weight="700" opacity="0.25" x="130" y="270">SECTOR G-11</text>
+<!-- Secondary Streets Network -->
+<path d="M 40 70 L 260 70 M 40 120 L 260 120 M 110 20 L 110 170 M 190 20 L 190 170" stroke="#ffffff" stroke-linecap="round" stroke-width="5"></path>
+<path d="M 40 240 L 260 240 M 40 290 L 260 290 M 110 190 L 110 340 M 190 190 L 190 340" stroke="#ffffff" stroke-linecap="round" stroke-width="5"></path>
+<!-- Major Arterials (Margalla Rd, Nazim-ud-din Rd, Ibn-e-Sina Rd) -->
+<!-- Margalla Road (Top Diagonal Arterial) -->
+<path d="M 0 35 L 400 35" stroke="#fdfbf7" stroke-width="12"></path>
+<path d="M 0 35 L 400 35" stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<text fill="#64748b" font-family="Inter" font-size="9" font-weight="600" x="18" y="28">MARGALLA ROAD</text>
+<!-- Nazim-ud-din Road (Divider between sectors) -->
+<path d="M 0 180 L 400 180" stroke="#fdfbf7" stroke-width="14"></path>
+<text fill="#64748b" font-family="Inter" font-size="9" font-weight="600" x="24" y="176">NAZIM-UD-DIN ROAD</text>
+<!-- Vertical Arterial (Between F-10 and F-9) -->
+<path d="M 270 0 L 270 360" stroke="#fdfbf7" stroke-width="14"></path>
+<!-- Live Traffic Overlays -->
+<!-- Free flowing traffic (Green) -->
+<path d="M 270 200 L 270 340" opacity="0.85" stroke="#22c55e" stroke-linecap="round" stroke-width="4"></path>
+<path d="M 120 180 L 250 180" opacity="0.85" stroke="#22c55e" stroke-linecap="round" stroke-width="4"></path>
+<!-- Moderate congestion (Orange) on turn -->
+<path d="M 270 120 L 270 178" opacity="0.9" stroke="#f97316" stroke-linecap="round" stroke-width="4"></path>
+<!-- Navigation Path Polyline (Ali -> Haseeb) -->
+<!-- Starting from G-11 (x: 270, y: 310) moving North, turning West onto Nazim-ud-din, then into F-10 Markaz (x: 150, y: 100) -->
+<path d="M 270 320 L 270 180 L 150 180 L 150 105" id="routePath" stroke="#0054cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"></path>
+<path d="M 270 320 L 270 180 L 150 180 L 150 105" stroke="#dae2ff" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Ali (Provider) Live Location Marker (G-11 area heading North) -->
+<g transform="translate(270, 320)">
+<!-- Directional Radar Beam -->
+<path d="M 0 0 L -24 -46 A 50 50 0 0 1 24 -46 Z" fill="url(#beamGradient)" opacity="0.45"></path>
+<!-- Pulse ring -->
+<circle class="animate-ping" cx="0" cy="0" fill="#0054cb" opacity="0.2" r="16"></circle>
+<!-- Outer White Base -->
+<circle cx="0" cy="0" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))" r="11"></circle>
+<!-- Blue Dot Marker with arrow -->
+<circle cx="0" cy="0" fill="#0054cb" r="7"></circle>
+<path d="M 0 -5 L 3 3 L 0 1.5 L -3 3 Z" fill="#ffffff"></path>
+</g>
+<!-- Customer Destination Marker (F-10 Markaz) -->
+<g transform="translate(150, 105)">
+<ellipse cx="0" cy="3" fill="#000000" opacity="0.2" rx="10" ry="4"></ellipse>
+<!-- Pin Body -->
+<path d="M 0 -32 C -11 -32 -18 -24 -18 -14 C -18 -3 0 0 0 0 C 0 0 18 -3 18 -14 C 18 -24 11 -32 0 -32 Z" fill="#ba1a1a"></path>
+<!-- Pin Inner White Circle -->
+<circle cx="0" cy="-17" fill="#ffffff" r="8"></circle>
+<!-- Car Silhouette -->
+<path d="M -4 -16 L -3 -19 L 3 -19 L 4 -16 L 5 -16 C 5.5 -16 6 -15.5 6 -15 L 6 -13.5 L 5.5 -13.5 L 5.5 -13 C 5.5 -12.7 5.3 -12.5 5 -12.5 L 4.5 -12.5 C 4.2 -12.5 4 -12.7 4 -13 L 4 -13.5 L -4 -13.5 L -4 -13 C -4 -12.7 -4.2 -12.5 -4.5 -12.5 L -5 -12.5 C -5.3 -12.5 -5.5 -12.7 -5.5 -13 L -5.5 -13.5 L -6 -13.5 L -6 -15 C -6 -15.5 -5.5 -16 -5 -16 Z" fill="#ba1a1a"></path>
+</g>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="beamGradient" x1="0" x2="0" y1="0" y2="-50">
+<stop stop-color="#0054cb" stop-opacity="0.7"></stop>
+<stop offset="1" stop-color="#0054cb" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Label Card for Ali (Provider) -->
+<div class="absolute bottom-4 right-16 bg-surface-container-lowest text-on-surface px-2.5 py-1 rounded-full shadow-md flex items-center gap-1.5 pointer-events-none">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm font-semibold">You (Ali)</span>
+</div>
+<!-- Label Card for Haseeb (Customer) -->
+<div class="absolute top-14 left-10 bg-surface-container-lowest text-on-surface px-2.5 py-1 rounded-lg shadow-md flex items-center gap-1.5 pointer-events-none">
+<span class="material-symbols-outlined text-[15px] text-error">directions_car</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold leading-tight">Haseeb Yasir</span>
+<span class="text-[10px] text-on-surface-variant font-mono leading-none">Corolla • LEA-1234</span>
+</div>
+</div>
+<!-- Turn-by-Turn Instruction Floating Banner -->
+<div class="absolute top-3 inset-x-3 bg-inverse-surface/95 text-inverse-on-surface px-3.5 py-2.5 rounded-xl shadow-lg flex items-center gap-3 backdrop-blur-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]">turn_right</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase font-bold tracking-wider">In 350 meters</span>
+<span class="font-label-lg text-label-lg font-semibold truncate text-inverse-on-surface">Turn right onto Nazim-ud-din Rd</span>
+</div>
+<span class="font-label-md text-label-md bg-inverse-surface px-2 py-1 rounded text-surface-dim font-mono">1.8 km</span>
+</div>
+<!-- Floating Map Quick Control Buttons (Right Side) -->
+<div class="absolute right-3 top-20 flex flex-col gap-2">
+<!-- Compass / Re-center Button -->
+<button aria-label="Recenter Map" class="w-10 h-10 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center text-secondary active:scale-90 transition-transform" id="recenterBtn">
+<span class="material-symbols-outlined text-[20px]">my_location</span>
+</button>
+<!-- Map Layer Selector -->
+<button aria-label="Toggle Traffic Layer" class="w-10 h-10 rounded-full bg-surface-container-lowest shadow-md flex items-center justify-center text-on-surface active:scale-90 transition-transform" id="trafficToggle">
+<span class="material-symbols-outlined text-[20px]">traffic</span>
+</button>
+<!-- Zoom In / Out Group -->
+<div class="bg-surface-container-lowest rounded-full shadow-md flex flex-col items-center py-1">
+<button aria-label="Zoom In" class="w-8 h-8 flex items-center justify-center text-on-surface active:opacity-60">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<div class="w-5 h-[1px] bg-surface-container-high"></div>
+<button aria-label="Zoom Out" class="w-8 h-8 flex items-center justify-center text-on-surface active:opacity-60">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Trip Information Card (Elevated Clean Sheet) -->
+<div class="flex flex-col w-full bg-surface-container-lowest rounded-xl shadow-md p-space-md mt-space-sm gap-space-md">
+<!-- Status Banner Notification -->
+<div class="flex items-center gap-space-sm bg-secondary-fixed/35 p-space-sm rounded-lg">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-secondary font-bold">On the Way to Customer</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Travel safely to the customer's pinned location.</span>
+</div>
+</div>
+<!-- ETA, Distance & Timing Metrics -->
+<div class="flex items-baseline justify-between bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-medium">Estimated Arrival</span>
+<div class="flex items-baseline gap-1.5 mt-0.5">
+<span class="font-display-md text-display-md text-on-surface font-extrabold tracking-tight">8</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">mins</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 text-secondary font-semibold font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[16px]">route</span>
+<span>2.5 km</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Arrival ~ 10:14 AM</span>
+</div>
+</div>
+<!-- Destination Address & Service Tag -->
+<div class="flex items-start gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-error">location_on</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">F-10 Markaz, Islamabad</span>
+<span class="font-label-sm text-label-sm bg-tertiary-container/30 text-on-tertiary-container px-2 py-0.5 rounded-full font-semibold shrink-0">Mechanic Assist</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Street 34, Near Roundabout • White Toyota Corolla (LEA-1234)</span>
+</div>
+</div>
+<!-- Subtle Section Divider without border class -->
+<div class="w-full h-px bg-surface-container-highest"></div>
+<!-- Customer Contact Profile Row -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<!-- Customer Avatar Placeholder -->
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 bg-surface-container-high shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of customer Haseeb Yasir, a young professional Pakistani man with polite demeanor, wearing casual attire in outdoor daylight Islamabad" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVl3fjwqydI8EhAVSgehjLzXLnyoqaZC6w1FkujjDjK1m_vzdVxgGco6M64BCcmcpSH5VdlhPKySKHzr2D6HDDyfbOjPV5TO-g69lUQsAU-_BL5HBmuP79f7KXwuVVesxmvuOIDqpygC9vmaxzYZx3VjPEJP55q61Y72HeRWpN-2TwKhT_IrdFZpm-Rsh-7-4AYeCVL4QsJCEBFmBzu4BmyMd3DCHQh6AiA1J8sbMK"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">Haseeb Yasir</span>
+<div class="flex items-center gap-0.5 bg-primary-fixed/40 text-on-primary-fixed px-1.5 py-0.5 rounded text-[11px] font-bold">
+<span>4.8</span>
+<span class="material-symbols-outlined text-[11px] fill-current" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono tracking-tight">+92 300 1234567</span>
+</div>
+</div>
+<!-- Quick Communication Buttons -->
+<div class="flex items-center gap-2 shrink-0">
+<!-- Message Button -->
+<a aria-label="Message Haseeb" class="w-11 h-11 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface active:scale-95 transition-transform shadow-sm" href="sms:+923001234567">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</a>
+<!-- Call Button -->
+<a aria-label="Call Haseeb" class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container hover:brightness-105 flex items-center justify-center active:scale-95 transition-transform shadow-sm" href="tel:+923001234567">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">call</span>
+</a>
+</div>
+</div>
+<!-- Primary Action: Start External Navigation -->
+<button class="w-full h-[52px] bg-primary-container hover:brightness-105 active:scale-[0.98] transition-all rounded-xl shadow-md flex items-center justify-center gap-2 text-on-primary-container" id="startNavBtn">
+<span class="material-symbols-outlined text-[22px]">navigation</span>
+<span class="font-label-lg text-label-lg font-bold">Start Turn-by-Turn Navigation</span>
+</button>
+<!-- Secondary Quick Action Link -->
+<div class="w-full flex justify-center pt-0.5">
+<button class="font-label-md text-label-md text-secondary hover:underline flex items-center gap-1 font-semibold py-1">
+<span>Open Service Manager (REQ-1024)</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive feedback for screen actions
+  const recenterBtn = document.getElementById('recenterBtn');
+  if (recenterBtn) {
+    recenterBtn.addEventListener('click', () => {
+      recenterBtn.classList.add('bg-secondary-fixed');
+      setTimeout(() => recenterBtn.classList.remove('bg-secondary-fixed'), 400);
+    });
+  }
+
+  const startNavBtn = document.getElementById('startNavBtn');
+  if (startNavBtn) {
+    startNavBtn.addEventListener('click', () => {
+      // Simulate intent trigger to external Google Maps / Navigation app
+      startNavBtn.innerHTML = `
+        <span class="material-symbols-outlined text-[22px] animate-spin">refresh</span>
+        <span class="font-label-lg text-label-lg font-bold">Opening Navigation App...</span>
+      `;
+      setTimeout(() => {
+        startNavBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[22px]">navigation</span>
+          <span class="font-label-lg text-label-lg font-bold">Navigation Active</span>
+        `;
+      }, 1000);
+    });
+  }
+</script></main></body></html>

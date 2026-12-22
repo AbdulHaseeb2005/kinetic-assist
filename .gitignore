@@ -1,0 +1,27 @@
+# Secrets and local configuration
+backend/.env
+backend/run.log
+local.properties
+**/local.properties
+
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+
+# Android / Gradle
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/.idea/
+android-app/captures/
+*.iml
+*.apk
+
+# OS / editors / local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.commandcode/
