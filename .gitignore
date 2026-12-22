@@ -28,3 +28,4 @@ Thumbs.db
 .commandcode/
 .neon
 .env.local
+render-env.txt
