@@ -37,6 +37,7 @@ class KineticAssistApiTest {
     @Autowired VehicleRepository vehicleRepository;
     @Autowired ServiceCategoryRepository categoryRepository;
     @Autowired ProviderServiceRepository providerServiceRepository;
+    @Autowired ProviderProfileRepository providerProfileRepository;
     @Autowired ServiceRequestRepository requestRepository;
     @Autowired PaymentRepository paymentRepository;
 
@@ -68,6 +69,21 @@ class KineticAssistApiTest {
                                 "password", password))))
                 .andExpect(status().isConflict());
 
+        // unverified accounts cannot log in until the email link is opened
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("email", "new.customer@test.com", "password", password))))
+                .andExpect(status().isForbidden());
+
+        User registered = userRepository.findByEmailIgnoreCase("new.customer@test.com").orElseThrow();
+        assertThat(registered.isEmailVerified()).isFalse();
+        assertThat(registered.getVerificationToken()).isNotBlank();
+
+        mockMvc.perform(get("/api/auth/verify-email").param("token", registered.getVerificationToken()))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/auth/me")).andExpect(status().isUnauthorized());
+
         String customerToken = login("/api/auth/login", "new.customer@test.com", password);
 
         mockMvc.perform(get("/api/auth/me").header("Authorization", bearer(customerToken)))
@@ -87,6 +103,230 @@ class KineticAssistApiTest {
     }
 
     // ------------------------------------------------------------------
+    // forgot password -> email token -> reset works for customer and admin
+    // ------------------------------------------------------------------
+
+    @Test
+    void forgotPasswordAndResetFlow() throws Exception {
+        User customer = createCustomer("forgot.customer@test.com");
+        mockMvc.perform(post("/api/auth/forgot-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("email", customer.getEmail()))))
+                .andExpect(status().isOk());
+
+        User resetUser = userRepository.findByEmailIgnoreCase(customer.getEmail()).orElseThrow();
+        assertThat(resetUser.getPasswordResetToken()).isNotBlank();
+
+        mockMvc.perform(get("/api/auth/reset-password").param("token", resetUser.getPasswordResetToken()))
+                .andExpect(status().isOk());
+
+        // mismatched passwords rejected
+        mockMvc.perform(post("/api/auth/reset-password")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .param("token", resetUser.getPasswordResetToken())
+                        .param("newPassword", "NewPass123!")
+                        .param("confirmPassword", "Different1!"))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(post("/api/auth/reset-password")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .param("token", resetUser.getPasswordResetToken())
+                        .param("newPassword", "NewPass123!")
+                        .param("confirmPassword", "NewPass123!"))
+                .andExpect(status().isOk());
+
+        login("/api/auth/login", customer.getEmail(), "NewPass123!");
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("email", customer.getEmail(), "password", password))))
+                .andExpect(status().isForbidden());
+
+        // admin accounts use the same flow
+        User admin = createAdmin("forgot.admin@test.com");
+        mockMvc.perform(post("/api/auth/forgot-password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("email", admin.getEmail()))))
+                .andExpect(status().isOk());
+        User resetAdmin = userRepository.findByEmailIgnoreCase(admin.getEmail()).orElseThrow();
+        mockMvc.perform(post("/api/auth/reset-password")
+                        .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                        .param("token", resetAdmin.getPasswordResetToken())
+                        .param("newPassword", "AdminPass123!")
+                        .param("confirmPassword", "AdminPass123!"))
+                .andExpect(status().isOk());
+        login("/api/auth/admin/login", admin.getEmail(), "AdminPass123!");
+    }
+
+    // ------------------------------------------------------------------
+    // provider self-registration -> admin verification -> email verification
+    // ------------------------------------------------------------------
+
+    @Test
+    void providerRegistrationRequiresAdminAndEmailVerification() throws Exception {
+        User admin = createAdmin("admin.provider.verify@test.com");
+        String adminToken = login("/api/auth/admin/login", admin.getEmail(), password);
+
+        mockMvc.perform(post("/api/auth/provider/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "Self Registered Provider",
+                                "email", "self.provider@test.com",
+                                "phone", "+92 322 4445566",
+                                "password", password,
+                                "skills", "Mechanic",
+                                "bio", "Self registered"))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.role").value("PROVIDER"))
+                .andExpect(jsonPath("$.active").value(false))
+                .andExpect(jsonPath("$.emailVerified").value(false));
+
+        User provider = userRepository.findByEmailIgnoreCase("self.provider@test.com").orElseThrow();
+        assertThat(provider.getRole()).isEqualTo(Role.PROVIDER);
+        assertThat(provider.getVerificationToken()).isNotBlank();
+
+        // cannot log in before admin verification, even after email verification
+        mockMvc.perform(get("/api/auth/verify-email").param("token", provider.getVerificationToken()))
+                .andExpect(status().isOk());
+        mockMvc.perform(post("/api/auth/provider/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("email", "self.provider@test.com", "password", password))))
+                .andExpect(status().isForbidden());
+
+        // admin verifies and activates the provider
+        mockMvc.perform(post("/api/admin/providers/" + provider.getId() + "/verify")
+                        .header("Authorization", bearer(adminToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.active").value(true))
+                .andExpect(jsonPath("$.verified").value(true));
+
+        login("/api/auth/provider/login", "self.provider@test.com", password);
+
+        // a provider who never verified email still cannot log in after activation
+        mockMvc.perform(post("/api/auth/provider/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "No Email Verify",
+                                "email", "no.verify@test.com",
+                                "phone", "+92 322 4445567",
+                                "password", password))))
+                .andExpect(status().isCreated());
+        User unverified = userRepository.findByEmailIgnoreCase("no.verify@test.com").orElseThrow();
+        mockMvc.perform(post("/api/admin/providers/" + unverified.getId() + "/verify")
+                        .header("Authorization", bearer(adminToken)))
+                .andExpect(status().isOk());
+        mockMvc.perform(post("/api/auth/provider/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("email", "no.verify@test.com", "password", password))))
+                .andExpect(status().isForbidden());
+    }
+
+    // ------------------------------------------------------------------
+    // admin creates a new provider
+    // ------------------------------------------------------------------
+
+    @Test
+    void adminCanCreateProvider() throws Exception {
+        ServiceCategory category = categoryRepository.save(new ServiceCategory(
+                "Mechanic", "Mechanic assistance", new BigDecimal("1500.00"), 15, "mechanic"));
+        User admin = createAdmin("admin.create@test.com");
+        String adminToken = login("/api/auth/admin/login", admin.getEmail(), password);
+
+        mockMvc.perform(post("/api/admin/providers")
+                        .header("Authorization", bearer(adminToken))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "New Provider",
+                                "email", "new.provider@test.com",
+                                "phone", "+92 322 1112233",
+                                "password", password,
+                                "skills", "Mechanic • Towing",
+                                "bio", "Newly onboarded provider"))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.role").value("PROVIDER"))
+                .andExpect(jsonPath("$.email").value("new.provider@test.com"))
+                .andExpect(jsonPath("$.active").value(true));
+
+        User created = userRepository.findByEmailIgnoreCase("new.provider@test.com").orElseThrow();
+        assertThat(created.getRole()).isEqualTo(Role.PROVIDER);
+        assertThat(providerProfileRepository.findByUserId(created.getId())).isPresent();
+        assertThat(providerServiceRepository.findByProviderId(created.getId())).hasSize(1);
+        assertThat(providerServiceRepository.existsByProviderIdAndServiceCategoryIdAndActiveTrue(
+                created.getId(), category.getId())).isTrue();
+
+        // admin can toggle which services the provider offers
+        mockMvc.perform(put("/api/admin/providers/" + created.getId() + "/services/" + category.getId())
+                        .header("Authorization", bearer(adminToken))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("active", false, "customPrice", 1200))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.active").value(false));
+
+        // created provider can log in through the provider login
+        String providerToken = login("/api/auth/provider/login", "new.provider@test.com", password);
+        assertThat(providerToken).isNotBlank();
+
+        // duplicate email rejected
+        mockMvc.perform(post("/api/admin/providers")
+                        .header("Authorization", bearer(adminToken))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "Duplicate Provider",
+                                "email", "new.provider@test.com",
+                                "phone", "+92 322 1112233",
+                                "password", password))))
+                .andExpect(status().isConflict());
+
+        // customers are not allowed to create providers
+        User customer = createCustomer("customer.create@test.com");
+        String customerToken = login("/api/auth/login", customer.getEmail(), password);
+        mockMvc.perform(post("/api/admin/providers")
+                        .header("Authorization", bearer(customerToken))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "fullName", "Unauthorized Provider",
+                                "email", "unauthorized.provider@test.com",
+                                "phone", "+92 322 1112233",
+                                "password", password))))
+                .andExpect(status().isForbidden());
+    }
+
+    // ------------------------------------------------------------------
+    // provider custom price is reflected in the customer catalog
+    // ------------------------------------------------------------------
+
+    @Test
+    void providerCustomPriceReflectedInCustomerCatalog() throws Exception {
+        TestData data = createBaseData(true);
+        String customerToken = login("/api/auth/login", data.customer.getEmail(), password);
+        String providerToken = login("/api/auth/provider/login", data.provider.getEmail(), password);
+
+        mockMvc.perform(put("/api/provider/services/" + data.category.getId())
+                        .header("Authorization", bearer(providerToken))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("active", true, "customPrice", 1200))))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/services").header("Authorization", bearer(customerToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.id == " + data.category.getId() + ")].basePrice").value(1200.0));
+
+        mockMvc.perform(post("/api/customer/requests")
+                        .header("Authorization", bearer(customerToken))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of(
+                                "vehicleId", data.vehicle.getId(),
+                                "serviceCategoryId", data.category.getId(),
+                                "problemType", "ENGINE_PROBLEM",
+                                "paymentMethod", "CASH",
+                                "description", "Engine will not start.",
+                                "address", "F-10 Markaz, Islamabad",
+                                "latitude", 33.6938,
+                                "longitude", 73.0651))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.estimatedPrice").value(1200.0));
+    }
+
+    // ------------------------------------------------------------------
     // full customer -> provider workflow + earnings rules
     // ------------------------------------------------------------------
 
@@ -96,6 +336,7 @@ class KineticAssistApiTest {
 
         String customerToken = login("/api/auth/login", data.customer.getEmail(), password);
         String providerToken = login("/api/auth/provider/login", data.provider.getEmail(), password);
+        goOnline(providerToken);
 
         // customer creates a request
         MvcResult created = mockMvc.perform(post("/api/customer/requests")
@@ -191,6 +432,8 @@ class KineticAssistApiTest {
         String customerToken = login("/api/auth/login", data.customer.getEmail(), password);
         String firstToken = login("/api/auth/provider/login", data.provider.getEmail(), password);
         String secondToken = login("/api/auth/provider/login", secondProvider.getEmail(), password);
+        goOnline(firstToken);
+        goOnline(secondToken);
 
         long requestId = createPendingRequest(customerToken, data);
 
@@ -201,6 +444,37 @@ class KineticAssistApiTest {
         mockMvc.perform(post("/api/provider/requests/" + requestId + "/accept")
                         .header("Authorization", bearer(secondToken)))
                 .andExpect(status().isConflict());
+    }
+
+    // ------------------------------------------------------------------
+    // offline providers cannot see or accept requests
+    // ------------------------------------------------------------------
+
+    @Test
+    void offlineProvidersCannotSeeOrAcceptRequests() throws Exception {
+        TestData data = createBaseData(true);
+        String customerToken = login("/api/auth/login", data.customer.getEmail(), password);
+        String providerToken = login("/api/auth/provider/login", data.provider.getEmail(), password);
+        long requestId = createPendingRequest(customerToken, data);
+
+        mockMvc.perform(get("/api/provider/requests/available").header("Authorization", bearer(providerToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+
+        mockMvc.perform(post("/api/provider/requests/" + requestId + "/accept")
+                        .header("Authorization", bearer(providerToken)))
+                .andExpect(status().isConflict());
+
+        goOnline(providerToken);
+
+        mockMvc.perform(get("/api/provider/requests/available").header("Authorization", bearer(providerToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(requestId));
+
+        mockMvc.perform(post("/api/provider/requests/" + requestId + "/accept")
+                        .header("Authorization", bearer(providerToken)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ACCEPTED"));
     }
 
     // ------------------------------------------------------------------
@@ -218,6 +492,7 @@ class KineticAssistApiTest {
 
         String customerToken = login("/api/auth/login", data.customer.getEmail(), password);
         String providerToken = login("/api/auth/provider/login", towingProvider.getEmail(), password);
+        goOnline(providerToken);
 
         // pending request in a category the provider does not offer
         long requestId = createPendingRequest(customerToken, data);
@@ -243,6 +518,14 @@ class KineticAssistApiTest {
     // ------------------------------------------------------------------
     // helpers
     // ------------------------------------------------------------------
+
+    private void goOnline(String token) throws Exception {
+        mockMvc.perform(put("/api/provider/availability")
+                        .header("Authorization", bearer(token))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json(Map.of("online", true))))
+                .andExpect(status().isOk());
+    }
 
     private void transition(String token, long requestId, String status) throws Exception {
         mockMvc.perform(put("/api/provider/requests/" + requestId + "/status")

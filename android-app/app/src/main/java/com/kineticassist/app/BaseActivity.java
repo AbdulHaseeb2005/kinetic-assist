@@ -3,7 +3,10 @@ package com.kineticassist.app;
 import android.Manifest;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -14,6 +17,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.kineticassist.app.api.ApiCallback;
+import com.kineticassist.app.api.AuthRepository;
 import com.kineticassist.app.auth.LoginActivity;
 import com.kineticassist.app.auth.TokenManager;
 import com.kineticassist.app.util.RoleHome;
@@ -44,6 +49,23 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         tokenManager = TokenManager.get(this);
+    }
+
+    @Override
+    public void setContentView(int layoutResID) {
+        super.setContentView(layoutResID);
+        animateContentIn();
+    }
+
+    private void animateContentIn() {
+        View root = findViewById(android.R.id.content);
+        if (root == null) {
+            return;
+        }
+        root.setAlpha(0f);
+        root.setTranslationY(14f * getResources().getDisplayMetrics().density);
+        root.animate().alpha(1f).translationY(0f).setDuration(280)
+                .setInterpolator(new DecelerateInterpolator()).start();
     }
 
     protected TokenManager tokens() {
@@ -102,14 +124,19 @@ public abstract class BaseActivity extends AppCompatActivity {
             if (text != null && message != null) {
                 text.setText(message);
             }
+            overlay.animate().cancel();
             overlay.setVisibility(View.VISIBLE);
+            overlay.setAlpha(0f);
+            overlay.animate().alpha(1f).setDuration(160).start();
         }
     }
 
     protected void hideLoading() {
         View overlay = findViewById(R.id.loadingOverlay);
-        if (overlay != null) {
-            overlay.setVisibility(View.GONE);
+        if (overlay != null && overlay.getVisibility() == View.VISIBLE) {
+            overlay.animate().cancel();
+            overlay.animate().alpha(0f).setDuration(140)
+                    .withEndAction(() -> overlay.setVisibility(View.GONE)).start();
         }
     }
 
@@ -144,6 +171,43 @@ public abstract class BaseActivity extends AppCompatActivity {
                     Manifest.permission.ACCESS_FINE_LOCATION,
                     Manifest.permission.ACCESS_COARSE_LOCATION});
         }
+    }
+
+    protected void promptForgotPassword(@Nullable String prefilledEmail) {
+        EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        input.setHint("Account email");
+        if (prefilledEmail != null && !prefilledEmail.isBlank()) {
+            input.setText(prefilledEmail);
+        }
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        input.setPadding(pad, pad / 2, pad, pad / 2);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Forgot password")
+                .setMessage("We'll email you a link to reset your password.")
+                .setView(input)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton("Send link", (dialog, which) -> {
+                    String email = input.getText() == null ? "" : input.getText().toString().trim();
+                    if (email.isEmpty() || !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                        showMessage("Enter a valid email address.");
+                        return;
+                    }
+                    showLoading("Sending reset link…");
+                    new AuthRepository().forgotPassword(email, new ApiCallback<>() {
+                        @Override
+                        public void onSuccess(Void data) {
+                            hideLoading();
+                            showMessage("If an account exists for this email, a password reset link has been sent.");
+                        }
+
+                        @Override
+                        public void onError(String message, int statusCode) {
+                            handleApiError(message, statusCode);
+                        }
+                    });
+                })
+                .show();
     }
 
     protected void confirmLogout() {

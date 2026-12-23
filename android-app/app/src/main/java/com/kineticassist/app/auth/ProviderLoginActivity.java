@@ -1,13 +1,11 @@
 package com.kineticassist.app.auth;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.annotation.Nullable;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.kineticassist.app.BaseActivity;
 import com.kineticassist.app.R;
@@ -32,16 +30,10 @@ public class ProviderLoginActivity extends BaseActivity {
         Button loginButton = findViewById(R.id.providerLoginButton);
 
         findViewById(R.id.providerContactAdmin).setOnClickListener(v ->
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle("Provider registration")
-                        .setMessage("Provider accounts are created by the dispatch administrator.\n\nEmail: admin.dispatch@roadside-assist.pk")
-                        .setNegativeButton("Close", null)
-                        .setPositiveButton("Email", (dialog, which) -> {
-                            Intent email = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:admin.dispatch@roadside-assist.pk"));
-                            email.putExtra(Intent.EXTRA_SUBJECT, "Kinetic Assist provider registration");
-                            startActivity(email);
-                        })
-                        .show());
+                startActivity(new Intent(this, ProviderRegisterActivity.class)));
+        findViewById(R.id.providerResendVerification).setOnClickListener(v -> resendVerification());
+        findViewById(R.id.providerForgotPassword).setOnClickListener(v ->
+                promptForgotPassword(emailInput.getText() == null ? null : emailInput.getText().toString().trim()));
 
         loginButton.setOnClickListener(v -> {
             String email = emailInput.getText() == null ? "" : emailInput.getText().toString().trim();
@@ -76,6 +68,28 @@ public class ProviderLoginActivity extends BaseActivity {
                     handleApiError(message, statusCode);
                 }
             });
+        });
+    }
+
+    private void resendVerification() {
+        TextInputEditText emailInput = findViewById(R.id.providerEmailInput);
+        String email = emailInput.getText() == null ? "" : emailInput.getText().toString().trim();
+        if (email.isEmpty() || !UiUtils.isEmailValid(email)) {
+            showMessage("Enter your provider email first, then tap Resend.");
+            return;
+        }
+        showLoading("Sending verification email…");
+        repository.resendVerification(email, new ApiCallback<>() {
+            @Override
+            public void onSuccess(Void data) {
+                hideLoading();
+                showMessage("If this account is unverified, a new link has been sent. Check your inbox and spam.");
+            }
+
+            @Override
+            public void onError(String message, int statusCode) {
+                handleApiError(message, statusCode);
+            }
         });
     }
 }

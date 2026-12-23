@@ -972,7 +972,7 @@ Legend: **IMPLEMENTED AND VERIFIED** = evidence from automated tests and/or emul
 |---------|--------|----------------|
 | Provider login | IMPLEMENTED AND VERIFIED | Emulator + API |
 | Dashboard counts/requests/recent | IMPLEMENTED AND VERIFIED | Emulator |
-| Availability toggle | IMPLEMENTED BUT NOT FULLY TESTED | UI/endpoint exist; **offline is not enforced (KB-01)** |
+| Availability toggle | IMPLEMENTED (API + UI; offline enforcement tested) | Providers must be online to see available requests and to accept them (KB-01 fixed) |
 | Matching available requests | IMPLEMENTED AND VERIFIED | UI + API + automated test |
 | Accept request | IMPLEMENTED AND VERIFIED | API + race test; listing UI |
 | Reject request | IMPLEMENTED BUT NOT FULLY TESTED | Endpoint/UI exist; no success test |
@@ -984,7 +984,7 @@ Legend: **IMPLEMENTED AND VERIFIED** = evidence from automated tests and/or emul
 | Provider profile | IMPLEMENTED AND VERIFIED (display); save not UI-tested | Emulator |
 | Earnings paid/pending split | IMPLEMENTED AND VERIFIED | Emulator + API |
 | Call/message customer | IMPLEMENTED BUT NOT FULLY TESTED | `ACTION_DIAL`/`ACTION_SENDTO`; not exercised in emulator |
-| Provider registration/verification workflow | NOT IMPLEMENTED | Providers are seeded/admin-managed only |
+| Provider registration/verification workflow | IMPLEMENTED (API + UI built, not emulator-tested) | Self-register (`POST /api/auth/provider/register`) creates inactive/unverified provider; email verification link required; admin "Verify & Activate" (`POST /api/admin/providers/{id}/verify`) |
 
 ### 6.3 Admin
 
@@ -1003,7 +1003,7 @@ Legend: **IMPLEMENTED AND VERIFIED** = evidence from automated tests and/or emul
 | Payments list | IMPLEMENTED BUT NOT FULLY TESTED | Endpoint/list UI exist; not viewed manually |
 | Mark payment PAID/CANCELLED | IMPLEMENTED BUT NOT FULLY TESTED | Endpoint exists; no direct test |
 | Admin profile | IMPLEMENTED AND VERIFIED (display); save not UI-tested | Emulator |
-| Create users/providers | NOT IMPLEMENTED | Design "Add User" not built |
+| Create users/providers | IMPLEMENTED (API + UI built, not emulator-tested) | Admin "Add New Provider" dialog (`POST /api/admin/providers`); admin verify/activate button for pending providers |
 | Provider verification queue/approve | NOT IMPLEMENTED | Design screen not built |
 | Reports/analytics | NOT IMPLEMENTED | Dashboard counts only |
 
@@ -1012,6 +1012,7 @@ Legend: **IMPLEMENTED AND VERIFIED** = evidence from automated tests and/or emul
 | Feature | Status |
 |---------|--------|
 | JWT authentication + roles | IMPLEMENTED AND VERIFIED (403 role tests) |
+| Email verification link | IMPLEMENTED (API tested; SMTP send requires `MAIL_*` env config, otherwise link is logged) |
 | Customer data ownership | IMPLEMENTED AND VERIFIED by API/ownership logic; no dedicated negative test for every endpoint |
 | Provider assignment ownership | IMPLEMENTED AND VERIFIED by API tests |
 | Race-safe accept | IMPLEMENTED AND VERIFIED (automated) |
@@ -1029,8 +1030,8 @@ Legend: **IMPLEMENTED AND VERIFIED** = evidence from automated tests and/or emul
 
 | ID | Issue | Affected Component | Severity | Status | Recommended Fix |
 |----|-------|--------------------|----------|--------|-----------------|
-| KB-01 | Provider online/offline state is not enforced: offline providers still see available requests and can accept them. | `ProviderOperationsService.availableRequests/dashboard/acceptRequest` | High | Known bug (code-inspected) | Join/filter by `provider_availability.is_online`; reject accept when offline; add tests |
-| KB-02 | Unauthenticated `GET /api/auth/me` (and PUT) is permitted by `/api/auth/**` and reaches a null principal, producing HTTP 500 instead of 401. | `SecurityConfig`, `AuthController.me`, `AuthService.me` | Medium | Known bug (code-inspected) | Permit only register/login POSTs; require auth for `/me`; or null-check principal |
+| KB-01 | Provider online/offline state is not enforced: offline providers still see available requests and can accept them. | `ProviderOperationsService.availableRequests/dashboard/acceptRequest` | High | Fixed 2026-12-23 (online check in matching/accept + test) | Offline providers receive no available requests and get 409 on accept; `offlineProvidersCannotSeeOrAcceptRequests` test added |
+| KB-02 | Unauthenticated `GET /api/auth/me` (and PUT) is permitted by `/api/auth/**` and reaches a null principal, producing HTTP 500 instead of 401. | `SecurityConfig`, `AuthController.me`, `AuthService.me` | Medium | Fixed 2026-12-23 | SecurityConfig permits only public auth POSTs/verify/reset; `/api/auth/me` now requires auth (test asserts 401) |
 | KB-03 | ViewBinding is enabled but not used; all screens use `findViewById`. | Android UI | Low (requirement deviation) | Known limitation | Convert activities to generated bindings incrementally; keep behavior/tests |
 | KB-04 | No token revocation/refresh; logout clears the client only, so a JWT stays valid until expiry. | `TokenManager`, JWT design | Medium (security) | Known limitation | Short expiry + refresh tokens/denylist for production |
 | KB-05 | Cleartext HTTP is globally allowed (`usesCleartextTraffic=true`). | Android manifest | Medium (security) | Known limitation | Restrict to debug/network-security-config; use HTTPS in production |
@@ -1043,8 +1044,8 @@ Legend: **IMPLEMENTED AND VERIFIED** = evidence from automated tests and/or emul
 | KB-12 | `ServiceRequestDto` includes `imageBase64` in every request object, including list responses. | Backend DTO/lists | Medium (bandwidth/performance) | Known limitation | Omit image in list DTOs; add image endpoint/thumbnail |
 | KB-13 | No pagination; lists load all records. Admin user search/filter is performed in Java after `findAll()`. | Backend/Android lists | Medium (scale) | Known limitation | Add Spring `Pageable`, list-specific DTOs, DB indexes |
 | KB-14 | No non-unique indexes on foreign keys/status/created_at. | PostgreSQL | Medium (scale) | Known limitation | Add indexes for common filters/joins |
-| KB-15 | Customer/Provider home and polling screens perform duplicate initial API calls (`onCreate` + `onResume`/`onStart`). | Android activities | Low (performance) | Known inefficiency | Remove duplicate load or gate with a refresh timestamp |
-| KB-16 | `ProviderOperationsService.getRequest` allows a provider to read any unassigned PENDING request by ID even if they do not offer its category (accept still validates category). | Backend authorization | Low/Medium (data exposure) | Known issue (code-inspected) | Add active provider-service category check in detail lookup |
+| KB-15 | Customer/Provider home and polling screens perform duplicate initial API calls (`onCreate` + `onResume`/`onStart`). | Android activities | Low (performance) | Fixed 2026-12-23 | Removed duplicate onCreate loads; pollers now start with postDelayed after the initial load |
+| KB-16 | `ProviderOperationsService.getRequest` allows a provider to read any unassigned PENDING request by ID even if they do not offer its category (accept still validates category). | Backend authorization | Low/Medium (data exposure) | Fixed 2026-12-23 | Detail lookup now requires an active provider service link for unassigned PENDING requests |
 | KB-17 | Admin category deletion is a soft deactivation but the UI wording/action can imply deletion; inactive categories remain in the admin list. | `AdminServicesActivity`, `AdminService.deleteCategory` | Low (UX/behavior) | Known/documented | Keep soft delete; label it "Deactivate" consistently |
 | KB-18 | No migrations; Hibernate `ddl-auto=update` can drift; no production profile enforcing `validate`. | Backend/DB | Medium (maintainability) | Known limitation | Introduce Flyway/Liquibase and profiles |
 | KB-19 | No Git repository; change history is documentation-based only. | Project process | Medium (traceability) | Known | Initialize Git and commit reviewed milestones (only when user asks) |
@@ -1324,6 +1325,11 @@ No test should be marked passed without evidence; the table above is the evidenc
 
 | Date | Change | Files/Modules Affected | Tests | Result |
 |------|--------|------------------------|-------|--------|
+| 2026-12-23 | Full review pass: enforced provider online state for matching/acceptance (KB-01), required authentication for `/api/auth/me` (KB-02), restricted provider request detail to offered categories (KB-16), added admin provider-services dialog, removed duplicate initial loads/polling, and added activity transitions, content fade/slide-in, splash logo animation, loading overlay fade, staggered RecyclerView animations, and password visibility toggles | Backend `ProviderOperationsService`, `SecurityConfig`, `KineticAssistApiTest`; Android `BaseActivity`, `SplashActivity`, `ProviderDashboardActivity`, `CustomerHomeActivity`, `IncomingRequestsActivity`, `FindingAssistanceActivity`, `TrackRequestActivity`, `AdminUsersActivity`, `AdminUserAdapter`, `AdminApi`/`AdminRepository`, anim resources, theme, list layouts, profile layouts | `backend\mvnw.cmd test` 9/9 passed; `gradlew.bat assembleDebug` BUILD SUCCESSFUL | Passed |
+| 2026-12-23 | Fixed customer/provider sync bugs: customer home and Select Service refresh services on resume; vehicle "Change" now opens Vehicles in select mode and returns the tapped vehicle; provider Incoming Requests filter chips are generated from the provider's Manage Services list and filter by category id | Android `SelectServiceActivity`, `VehiclesActivity`, `VehicleAdapter`, `CustomerHomeActivity`, `IncomingRequestsActivity`, `activity_incoming_requests.xml` | `gradlew.bat assembleDebug` BUILD SUCCESSFUL | Passed |
+| 2026-12-23 | Added forgot-password for all roles: `POST /api/auth/forgot-password` emails a 1-hour reset link; `GET/POST /api/auth/reset-password` renders a browser form and updates the BCrypt password; Android "Forgot password?" link/dialog on customer, provider, and admin login screens | `User`, `UserRepository`, `AuthService`, `AuthController`, `EmailService`, `ForgotPasswordRequest`, Android `BaseActivity`, login activities/layouts, `AuthApi`/`AuthRepository` | `backend\mvnw.cmd test` 8/8 passed; `gradlew.bat assembleDebug` BUILD SUCCESSFUL | Passed |
+| 2026-12-23 | Added resend-verification endpoint (`POST /api/auth/resend-verification`), login-screen "Resend" links, and startup mail-config warning; documented Gmail SMTP env variables in `backend/.env.example` | `AuthController`, `AuthService`, `EmailService`, `ResendVerificationRequest`, Android login screens/layouts, `AuthApi`/`AuthRepository` | `backend\mvnw.cmd test` 7/7 passed; `gradlew.bat assembleDebug` BUILD SUCCESSFUL | Passed |
+| 2026-12-23 | Admin can create providers and verify/activate self-registered providers; providers self-register (inactive + unverified); new admin-added service categories now sync to existing providers (inactive until chosen); profile screens can edit email and password; email verification link flow (Gmail SMTP config + dev log fallback, `/api/auth/verify-email`, login blocked until verified) | `AdminController`, `AdminService`, `AuthController`, `AuthService`, `EmailService`, `User`, `UserDto`, `AdminUserDto`, `ProviderOperationsService`, `JwtAuthFilter`, `CustomUserDetailsService`, `application.yml`, `pom.xml`, Android `AdminUsersActivity`, `AdminUserAdapter`, `ProviderRegisterActivity`, `RegisterActivity`, profile activities/layouts, `AuthApi`/`AdminApi`/repositories/models | `backend\mvnw.cmd test` 7/7 passed; `gradlew.bat assembleDebug` BUILD SUCCESSFUL | Passed |
 | 2026-12-22 | Added no-card deployment path: root `Dockerfile` + `.dockerignore` for Back4App Containers, Back4App/Cloudflare-tunnel sections in `documentation/DEPLOY_FREE.md`; removed abandoned Hugging Face Space files (HF now requires PRO for Docker Spaces) | `Dockerfile`, `.dockerignore`, `documentation/DEPLOY_FREE.md`, `README.md`, `AI_PROJECT_CONTEXT.md` | Syntax/config check only | Prepared |
 | 2026-12-22 | Added turnkey local setup for public repo use: `docker-compose.yml` (PostgreSQL 17 + backend), root `.env.example`, `.gitignore` for root `.env`, rewritten user-facing `README.md`, `SETUP.md` notes | `docker-compose.yml`, `.env.example`, `.gitignore`, `README.md`, `documentation/SETUP.md` | Documentation/config only; Docker not installed locally | Prepared |
 | 2026-12-22 | Added free deployment setup (Render + Neon): multi-stage Dockerfile, `.dockerignore`, `render.yaml` Blueprint, public `GET /api/health`, `$PORT` binding, Android OkHttp timeouts raised for free-tier cold starts; full guide in `documentation/DEPLOY_FREE.md` | `backend/Dockerfile`, `backend/.dockerignore`, `render.yaml`, `HealthController.java`, `SecurityConfig.java`, `application.yml`, `ApiClient.java`, `documentation/DEPLOY_FREE.md` | `backend\mvnw.cmd test` 5/5 passed | Prepared |
@@ -1346,8 +1352,8 @@ No earlier Git-supported history exists.
 ### 12.1 Confirmed outstanding work (required/recommended)
 
 0. **Deploy free backend + DB** — follow `documentation/DEPLOY_FREE.md` (GitHub push → Neon → Render → Android URL).
-1. **Fix KB-01** — enforce provider online status in matching/acceptance.
-2. **Fix KB-02** — protect `/api/auth/me`; return 401 for unauthenticated requests.
+1. ~~Fix KB-01 — enforce provider online status in matching/acceptance.~~ (fixed 2026-12-23)
+2. ~~Fix KB-02 — protect `/api/auth/me`; return 401 for unauthenticated requests.~~ (fixed 2026-12-23)
 3. **Physical-device verification** — API URL, firewall, GPS, OSM, call/SMS intents.
 4. **Release build/signing** — release APK/AAB, HTTPS, remove global cleartext allowance.
 5. **Android UI tests** — Espresso flows for login, request creation, status, role guards.

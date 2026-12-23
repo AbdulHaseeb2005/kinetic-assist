@@ -60,6 +60,7 @@ public class ProviderProfileActivity extends BaseActivity {
 
                 ((TextInputEditText) findViewById(R.id.providerProfileNameInput)).setText(data.fullName);
                 ((TextInputEditText) findViewById(R.id.providerProfilePhoneInput)).setText(data.phone);
+                ((TextInputEditText) findViewById(R.id.providerProfileEmailInput)).setText(data.email);
                 ((TextInputEditText) findViewById(R.id.providerProfileSkillsInput)).setText(data.skills);
                 ((TextInputEditText) findViewById(R.id.providerProfileBioInput)).setText(data.bio);
             }
@@ -74,18 +75,35 @@ public class ProviderProfileActivity extends BaseActivity {
     private void save() {
         String name = value(R.id.providerProfileNameInput);
         String phone = value(R.id.providerProfilePhoneInput);
+        String email = value(R.id.providerProfileEmailInput);
+        String currentPassword = value(R.id.providerProfileCurrentPasswordInput);
+        String password = value(R.id.providerProfilePasswordInput);
         String skills = value(R.id.providerProfileSkillsInput);
         String bio = value(R.id.providerProfileBioInput);
-        if (name.isEmpty()) {
-            showMessage(getString(R.string.required_fields));
+        if (name.isEmpty() || email.isEmpty()) {
+            showMessage("Name and email are required.");
+            return;
+        }
+        if (!password.isEmpty() && currentPassword.isEmpty()) {
+            showMessage("Enter your current password to change it.");
+            return;
+        }
+        if (!password.isEmpty() && password.length() < 8) {
+            showMessage("Password must be at least 8 characters.");
             return;
         }
         showLoading("Saving profile…");
-        repository.updateProfile(new ProviderProfileUpdateBody(name, phone, skills, bio), new ApiCallback<>() {
+        repository.updateProfile(new ProviderProfileUpdateBody(name, phone, skills, bio, email,
+                password.isEmpty() ? null : password,
+                currentPassword.isEmpty() ? null : currentPassword), new ApiCallback<>() {
             @Override
             public void onSuccess(ProviderProfileDto data) {
                 hideLoading();
                 tokenManager.saveName(name);
+                tokenManager.saveEmail(email);
+                ((TextInputEditText) findViewById(R.id.providerProfileCurrentPasswordInput)).setText("");
+                ((TextInputEditText) findViewById(R.id.providerProfilePasswordInput)).setText("");
+                ((TextView) findViewById(R.id.providerProfileEmail)).setText(email);
                 showMessage("Profile updated.");
                 loadProfile();
             }

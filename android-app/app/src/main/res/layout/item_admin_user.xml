@@ -80,13 +80,39 @@
             android:layout_marginTop="6dp"
             android:textAppearance="@style/TextAppearance.Kinetic.BodySmall" />
 
-        <Button
-            android:id="@+id/adminUserAction"
-            style="@style/Widget.Kinetic.SecondaryButton"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Suspend"
-            android:textSize="12sp" />
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/adminUserAction"
+                style="@style/Widget.Kinetic.SecondaryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Suspend"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/adminUserVerify"
+                style="@style/Widget.Kinetic.PrimaryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Verify &amp; Activate"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/adminUserServices"
+                style="@style/Widget.Kinetic.SecondaryButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Services"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

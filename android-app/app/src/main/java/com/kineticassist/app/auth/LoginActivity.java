@@ -36,10 +36,34 @@ public class LoginActivity extends BaseActivity {
 
         findViewById(R.id.loginRegisterLink).setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
+        findViewById(R.id.loginResendLink).setOnClickListener(v -> resendVerification());
+        findViewById(R.id.loginForgotPassword).setOnClickListener(v ->
+                promptForgotPassword(emailInput.getText() == null ? null : emailInput.getText().toString().trim()));
         findViewById(R.id.loginProviderButton).setOnClickListener(v ->
                 startActivity(new Intent(this, ProviderLoginActivity.class)));
         findViewById(R.id.loginAdminButton).setOnClickListener(v ->
                 startActivity(new Intent(this, AdminLoginActivity.class)));
+    }
+
+    private void resendVerification() {
+        String email = emailInput.getText() == null ? "" : emailInput.getText().toString().trim();
+        if (email.isEmpty() || !UiUtils.isEmailValid(email)) {
+            showMessage("Enter your account email first, then tap Resend.");
+            return;
+        }
+        showLoading("Sending verification email…");
+        repository.resendVerification(email, new ApiCallback<>() {
+            @Override
+            public void onSuccess(Void data) {
+                hideLoading();
+                showMessage("If this account is unverified, a new link has been sent. Check your inbox and spam.");
+            }
+
+            @Override
+            public void onError(String message, int statusCode) {
+                handleApiError(message, statusCode);
+            }
+        });
     }
 
     private void attemptLogin() {

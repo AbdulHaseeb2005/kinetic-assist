@@ -3,10 +3,13 @@ package com.kineticassist.app.api;
 import com.kineticassist.app.models.AdminDashboardDto;
 import com.kineticassist.app.models.AdminUserDto;
 import com.kineticassist.app.models.AssignProviderBody;
+import com.kineticassist.app.models.CreateProviderBody;
 import com.kineticassist.app.models.PaymentDto;
 import com.kineticassist.app.models.PaymentStatusBody;
 import com.kineticassist.app.models.ProfileUpdateBody;
 import com.kineticassist.app.models.ProviderProfileDto;
+import com.kineticassist.app.models.ProviderServiceDto;
+import com.kineticassist.app.models.ProviderServiceUpdateBody;
 import com.kineticassist.app.models.ServiceCategoryBody;
 import com.kineticassist.app.models.ServiceCategoryDto;
 import com.kineticassist.app.models.ServiceRequestDto;
@@ -34,8 +37,22 @@ public class AdminRepository extends BaseRepository {
         enqueue(ApiClient.adminApi().providers(online), callback);
     }
 
+    public void createProvider(CreateProviderBody body, ApiCallback<AdminUserDto> callback) {
+        enqueue(ApiClient.adminApi().createProvider(body), callback);
+    }
+
+    public void verifyProvider(long id, ApiCallback<AdminUserDto> callback) {
+        enqueue(ApiClient.adminApi().verifyProvider(id), callback);
+    }
+
     public void providerProfiles(ApiCallback<List<ProviderProfileDto>> callback) {
         enqueue(ApiClient.adminApi().providerProfiles(), callback);
+    }
+
+    public void updateProviderService(long providerId, long categoryId, boolean active, Double customPrice,
+                                      ApiCallback<ProviderServiceDto> callback) {
+        enqueue(ApiClient.adminApi().updateProviderService(providerId, categoryId,
+                new ProviderServiceUpdateBody(active, customPrice)), callback);
     }
 
     public void services(ApiCallback<List<ServiceCategoryDto>> callback) {
@@ -82,7 +99,9 @@ public class AdminRepository extends BaseRepository {
         enqueue(ApiClient.adminApi().profile(), callback);
     }
 
-    public void updateProfile(String fullName, String phone, ApiCallback<UserDto> callback) {
-        enqueue(ApiClient.adminApi().updateProfile(new ProfileUpdateBody(fullName, phone)), callback);
+    public void updateProfile(String fullName, String phone, String email, String password,
+                              String currentPassword, ApiCallback<UserDto> callback) {
+        enqueue(ApiClient.adminApi().updateProfile(
+                new ProfileUpdateBody(fullName, phone, email, password, currentPassword)), callback);
     }
 }

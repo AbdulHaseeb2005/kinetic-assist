@@ -19,6 +19,9 @@ public class CustomerProfileActivity extends BaseActivity {
     private final CustomerRepository repository = new CustomerRepository();
     private TextInputEditText nameInput;
     private TextInputEditText phoneInput;
+    private TextInputEditText emailInput;
+    private TextInputEditText currentPasswordInput;
+    private TextInputEditText passwordInput;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -31,10 +34,14 @@ public class CustomerProfileActivity extends BaseActivity {
 
         nameInput = findViewById(R.id.profileNameInput);
         phoneInput = findViewById(R.id.profilePhoneInput);
+        emailInput = findViewById(R.id.profileEmailInput);
+        currentPasswordInput = findViewById(R.id.profileCurrentPasswordInput);
+        passwordInput = findViewById(R.id.profilePasswordInput);
         ((TextView) findViewById(R.id.profileName)).setText(tokenManager.getName());
         ((TextView) findViewById(R.id.profileEmail)).setText(tokenManager.getEmail());
         nameInput.setText(tokenManager.getName());
         phoneInput.setText(tokenManager.getPhone());
+        emailInput.setText(tokenManager.getEmail());
 
         Button save = findViewById(R.id.profileSave);
         save.setOnClickListener(v -> saveProfile());
@@ -55,6 +62,7 @@ public class CustomerProfileActivity extends BaseActivity {
                 ((TextView) findViewById(R.id.profileEmail)).setText(data.email);
                 nameInput.setText(data.fullName);
                 phoneInput.setText(data.phone);
+                emailInput.setText(data.email);
             }
 
             @Override
@@ -67,17 +75,34 @@ public class CustomerProfileActivity extends BaseActivity {
     private void saveProfile() {
         String name = nameInput.getText() == null ? "" : nameInput.getText().toString().trim();
         String phone = phoneInput.getText() == null ? "" : phoneInput.getText().toString().trim();
-        if (name.isEmpty()) {
-            showMessage(getString(R.string.required_fields));
+        String email = emailInput.getText() == null ? "" : emailInput.getText().toString().trim();
+        String currentPassword = currentPasswordInput.getText() == null
+                ? "" : currentPasswordInput.getText().toString().trim();
+        String password = passwordInput.getText() == null ? "" : passwordInput.getText().toString().trim();
+        if (name.isEmpty() || email.isEmpty()) {
+            showMessage("Name and email are required.");
+            return;
+        }
+        if (!password.isEmpty() && currentPassword.isEmpty()) {
+            showMessage("Enter your current password to change it.");
+            return;
+        }
+        if (!password.isEmpty() && password.length() < 8) {
+            showMessage("Password must be at least 8 characters.");
             return;
         }
         showLoading("Saving profile…");
-        repository.updateProfile(name, phone, new ApiCallback<>() {
+        repository.updateProfile(name, phone, email, password.isEmpty() ? null : password,
+                currentPassword.isEmpty() ? null : currentPassword, new ApiCallback<>() {
             @Override
             public void onSuccess(UserDto data) {
                 hideLoading();
                 tokenManager.saveName(name);
+                tokenManager.saveEmail(email);
+                currentPasswordInput.setText("");
+                passwordInput.setText("");
                 ((TextView) findViewById(R.id.profileName)).setText(name);
+                ((TextView) findViewById(R.id.profileEmail)).setText(email);
                 showMessage("Profile updated.");
             }
 

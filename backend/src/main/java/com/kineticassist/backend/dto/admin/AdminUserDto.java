@@ -14,6 +14,7 @@ public record AdminUserDto(
         long requestCount,
         Double rating,
         Boolean online,
-        String skills
+        String skills,
+        Boolean verified
 ) {
 }

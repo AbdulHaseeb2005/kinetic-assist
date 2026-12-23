@@ -6,6 +6,7 @@ import android.widget.Button;
 
 import androidx.annotation.Nullable;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.kineticassist.app.BaseActivity;
 import com.kineticassist.app.R;
@@ -65,7 +66,21 @@ public class RegisterActivity extends BaseActivity {
                 public void onSuccess(LoginResponse data) {
                     hideLoading();
                     registerButton.setEnabled(true);
-                    if (data == null || data.token == null) {
+                    if (data == null || data.user == null) {
+                        showMessage(getString(R.string.something_went_wrong));
+                        return;
+                    }
+                    if (!data.user.emailVerified) {
+                        new MaterialAlertDialogBuilder(RegisterActivity.this)
+                                .setTitle("Verify your email")
+                                .setMessage("We sent a verification link to " + data.user.email
+                                        + ". Open Gmail, click the link, then log in.")
+                                .setPositiveButton("OK", (dialog, which) -> finish())
+                                .setCancelable(false)
+                                .show();
+                        return;
+                    }
+                    if (data.token == null) {
                         showMessage(getString(R.string.something_went_wrong));
                         return;
                     }

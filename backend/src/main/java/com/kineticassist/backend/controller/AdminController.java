@@ -2,6 +2,7 @@ package com.kineticassist.backend.controller;
 
 import com.kineticassist.backend.dto.admin.AdminUserDto;
 import com.kineticassist.backend.dto.admin.AssignProviderRequest;
+import com.kineticassist.backend.dto.admin.CreateProviderRequest;
 import com.kineticassist.backend.dto.admin.UserStatusRequest;
 import com.kineticassist.backend.dto.dashboard.AdminDashboardDto;
 import com.kineticassist.backend.dto.payment.PaymentDto;
@@ -9,6 +10,8 @@ import com.kineticassist.backend.dto.payment.UpdatePaymentStatusRequest;
 import com.kineticassist.backend.dto.request.ServiceRequestDto;
 import com.kineticassist.backend.dto.request.UpdateStatusRequest;
 import com.kineticassist.backend.dto.service.ProviderProfileDto;
+import com.kineticassist.backend.dto.service.ProviderServiceDto;
+import com.kineticassist.backend.dto.service.ProviderServiceUpdateRequest;
 import com.kineticassist.backend.dto.service.ServiceCategoryDto;
 import com.kineticassist.backend.dto.service.ServiceCategoryRequest;
 import com.kineticassist.backend.dto.user.UpdateProfileRequest;
@@ -62,9 +65,25 @@ public class AdminController {
         return adminService.listProviders(online);
     }
 
+    @PostMapping("/providers")
+    public ResponseEntity<AdminUserDto> createProvider(@Valid @RequestBody CreateProviderRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(adminService.createProvider(request));
+    }
+
+    @PostMapping("/providers/{id}/verify")
+    public AdminUserDto verifyProvider(@PathVariable Long id) {
+        return adminService.verifyProvider(id);
+    }
+
     @GetMapping("/provider-profiles")
     public List<ProviderProfileDto> providerProfiles() {
         return adminService.providerProfiles();
+    }
+
+    @PutMapping("/providers/{id}/services/{categoryId}")
+    public ProviderServiceDto updateProviderService(@PathVariable Long id, @PathVariable Long categoryId,
+                                                     @Valid @RequestBody ProviderServiceUpdateRequest request) {
+        return adminService.updateProviderService(id, categoryId, request);
     }
 
     // ----- services -----
@@ -133,7 +152,7 @@ public class AdminController {
     @GetMapping("/profile")
     public UserDto profile(@AuthenticationPrincipal User admin) {
         return new UserDto(admin.getId(), admin.getFullName(), admin.getEmail(), admin.getPhone(),
-                admin.getRole().name(), admin.isActive(), admin.getCreatedAt());
+                admin.getRole().name(), admin.isActive(), admin.isEmailVerified(), admin.getCreatedAt());
     }
 
     @PutMapping("/profile")

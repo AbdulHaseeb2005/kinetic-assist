@@ -30,6 +30,7 @@
         <activity android:screenOrientation="user" android:name=".auth.LoginActivity" android:exported="false" />
         <activity android:screenOrientation="user" android:name=".auth.RegisterActivity" android:exported="false" />
         <activity android:screenOrientation="user" android:name=".auth.ProviderLoginActivity" android:exported="false" />
+        <activity android:screenOrientation="user" android:name=".auth.ProviderRegisterActivity" android:exported="false" />
         <activity android:screenOrientation="user" android:name=".auth.AdminLoginActivity" android:exported="false" />
 
         <activity android:screenOrientation="user" android:name=".customer.CustomerHomeActivity" android:exported="false" />

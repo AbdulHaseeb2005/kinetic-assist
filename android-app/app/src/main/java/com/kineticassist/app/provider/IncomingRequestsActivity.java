@@ -10,18 +10,19 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.kineticassist.app.BaseActivity;
 import com.kineticassist.app.R;
 import com.kineticassist.app.adapters.RequestAdapter;
 import com.kineticassist.app.api.ApiCallback;
 import com.kineticassist.app.api.ProviderRepository;
+import com.kineticassist.app.models.ProviderServiceDto;
 import com.kineticassist.app.models.ServiceRequestDto;
 import com.kineticassist.app.util.RoleHome;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class IncomingRequestsActivity extends BaseActivity {
 
@@ -29,7 +30,8 @@ public class IncomingRequestsActivity extends BaseActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final List<ServiceRequestDto> all = new ArrayList<>();
     private RequestAdapter adapter;
-    private String filter = "";
+    private ChipGroup filters;
+    private long filterCategoryId = -1;
     private boolean polling;
 
     private final Runnable poller = new Runnable() {
@@ -72,22 +74,61 @@ public class IncomingRequestsActivity extends BaseActivity {
         }, true, false, "provider");
         list.setAdapter(adapter);
 
-        ChipGroup filters = findViewById(R.id.incomingFilterGroup);
-        filters.setOnCheckedChangeListener((group, checkedId) -> {
-            if (checkedId == R.id.chipIncomingMechanic) {
-                filter = "mechanic";
-            } else if (checkedId == R.id.chipIncomingBattery) {
-                filter = "battery";
-            } else if (checkedId == R.id.chipIncomingTowing) {
-                filter = "towing";
-            } else {
-                filter = "";
-            }
-            applyFilter();
-        });
+        filters = findViewById(R.id.incomingFilterGroup);
 
         RoleHome.setupProviderNav(this, findViewById(R.id.bottomNav), R.id.nav_provider_requests);
         loadRequests(true);
+    }
+
+    private void loadFilterChips() {
+        repository.services(new ApiCallback<>() {
+            @Override
+            public void onSuccess(List<ProviderServiceDto> data) {
+                filters.setOnCheckedChangeListener(null);
+                filters.removeAllViews();
+                Chip allChip = createChip("All", -1);
+                filters.addView(allChip);
+                Chip selectedChip = allChip;
+                boolean found = filterCategoryId == -1;
+                if (data != null) {
+                    for (ProviderServiceDto service : data) {
+                        Chip chip = createChip(service.name, service.categoryId);
+                        filters.addView(chip);
+                        if (service.categoryId == filterCategoryId) {
+                            selectedChip = chip;
+                            found = true;
+                        }
+                    }
+                }
+                if (!found) {
+                    filterCategoryId = -1;
+                    selectedChip = allChip;
+                }
+                selectedChip.setChecked(true);
+                filters.setOnCheckedChangeListener((group, checkedId) -> {
+                    View checked = group.findViewById(checkedId);
+                    filterCategoryId = checked == null || checked.getTag() == null
+                            ? -1 : (Long) checked.getTag();
+                    applyFilter();
+                });
+                applyFilter();
+            }
+
+            @Override
+            public void onError(String message, int statusCode) {
+                // Keep the existing chips if services cannot be loaded.
+            }
+        });
+    }
+
+    private Chip createChip(String label, long categoryId) {
+        Chip chip = new Chip(this);
+        chip.setText(label);
+        chip.setCheckable(true);
+        chip.setClickable(true);
+        chip.setTag(categoryId);
+        chip.setId(View.generateViewId());
+        return chip;
     }
 
     private void loadRequests(boolean initial) {
@@ -117,8 +158,9 @@ public class IncomingRequestsActivity extends BaseActivity {
     private void applyFilter() {
         List<ServiceRequestDto> filtered = new ArrayList<>();
         for (ServiceRequestDto request : all) {
-            String name = request.serviceCategory == null ? "" : request.serviceCategory.name.toLowerCase(Locale.US);
-            if (filter.isEmpty() || name.contains(filter)) {
+            boolean matches = filterCategoryId == -1
+                    || (request.serviceCategory != null && request.serviceCategory.id == filterCategoryId);
+            if (matches) {
                 filtered.add(request);
             }
         }
@@ -167,10 +209,18 @@ public class IncomingRequestsActivity extends BaseActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (tokenManager.isLoggedIn()) {
+            loadFilterChips();
+        }
+    }
+
+    @Override
     protected void onStart() {
         super.onStart();
         polling = true;
-        handler.post(poller);
+        handler.postDelayed(poller, 10000);
     }
 
     @Override

@@ -9,6 +9,7 @@ public record UserDto(
         String phone,
         String role,
         boolean active,
+        boolean emailVerified,
         Instant createdAt
 ) {
 }

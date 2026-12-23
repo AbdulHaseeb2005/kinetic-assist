@@ -71,6 +71,10 @@ public class TokenManager {
         prefs.edit().putString(KEY_NAME, name).apply();
     }
 
+    public void saveEmail(String email) {
+        prefs.edit().putString(KEY_EMAIL, email).apply();
+    }
+
     public String getToken() {
         return prefs.getString(KEY_TOKEN, null);
     }

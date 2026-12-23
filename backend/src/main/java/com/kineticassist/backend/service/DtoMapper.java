@@ -43,7 +43,7 @@ public class DtoMapper {
 
     public UserDto toUserDto(User user) {
         return new UserDto(user.getId(), user.getFullName(), user.getEmail(), user.getPhone(),
-                user.getRole().name(), user.isActive(), user.getCreatedAt());
+                user.getRole().name(), user.isActive(), user.isEmailVerified(), user.getCreatedAt());
     }
 
     public VehicleDto toVehicleDto(Vehicle vehicle) {
@@ -52,8 +52,12 @@ public class DtoMapper {
     }
 
     public ServiceCategoryDto toCategoryDto(ServiceCategory category) {
+        return toCategoryDto(category, category.getBasePrice());
+    }
+
+    public ServiceCategoryDto toCategoryDto(ServiceCategory category, java.math.BigDecimal basePrice) {
         return new ServiceCategoryDto(category.getId(), category.getName(), category.getDescription(),
-                category.getBasePrice(), category.getEtaMinutes(), category.getIconKey(), category.isActive());
+                basePrice, category.getEtaMinutes(), category.getIconKey(), category.isActive());
     }
 
     public ProviderServiceDto toProviderServiceDto(ProviderService providerService) {

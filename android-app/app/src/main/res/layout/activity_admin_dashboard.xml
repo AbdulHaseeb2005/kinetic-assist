@@ -319,6 +319,7 @@
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/adminRecentList"
+                    android:layoutAnimation="@anim/layout_rise_up"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

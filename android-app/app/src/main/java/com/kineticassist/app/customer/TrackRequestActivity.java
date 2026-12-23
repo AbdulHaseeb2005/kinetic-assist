@@ -305,7 +305,7 @@ public class TrackRequestActivity extends BaseActivity {
     protected void onStart() {
         super.onStart();
         polling = true;
-        handler.post(poller);
+        handler.postDelayed(poller, 5000);
     }
 
     @Override

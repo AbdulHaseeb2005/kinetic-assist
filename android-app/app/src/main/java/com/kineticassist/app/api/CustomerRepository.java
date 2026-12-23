@@ -20,8 +20,10 @@ public class CustomerRepository extends BaseRepository {
         enqueue(ApiClient.customerApi().profile(), callback);
     }
 
-    public void updateProfile(String fullName, String phone, ApiCallback<UserDto> callback) {
-        enqueue(ApiClient.customerApi().updateProfile(new ProfileUpdateBody(fullName, phone)), callback);
+    public void updateProfile(String fullName, String phone, String email, String password,
+                              String currentPassword, ApiCallback<UserDto> callback) {
+        enqueue(ApiClient.customerApi().updateProfile(
+                new ProfileUpdateBody(fullName, phone, email, password, currentPassword)), callback);
     }
 
     public void vehicles(ApiCallback<List<VehicleDto>> callback) {

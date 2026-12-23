@@ -41,6 +41,14 @@
                     android:text="Providers" />
             </com.google.android.material.chip.ChipGroup>
 
+            <Button
+                android:id="@+id/adminUsersAddProvider"
+                style="@style/Widget.Kinetic.PrimaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="6dp"
+                android:text="Add New Provider" />
+
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.Kinetic.Input"
                 android:layout_width="match_parent"
@@ -94,6 +102,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/adminUsersList"
+                android:layoutAnimation="@anim/layout_rise_up"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"

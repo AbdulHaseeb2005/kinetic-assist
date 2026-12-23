@@ -2,6 +2,7 @@ package com.kineticassist.backend.service;
 
 import com.kineticassist.backend.dto.admin.AdminUserDto;
 import com.kineticassist.backend.dto.admin.AssignProviderRequest;
+import com.kineticassist.backend.dto.admin.CreateProviderRequest;
 import com.kineticassist.backend.dto.admin.UserStatusRequest;
 import com.kineticassist.backend.dto.dashboard.AdminDashboardDto;
 import com.kineticassist.backend.dto.payment.PaymentDto;
@@ -9,6 +10,8 @@ import com.kineticassist.backend.dto.payment.UpdatePaymentStatusRequest;
 import com.kineticassist.backend.dto.request.ServiceRequestDto;
 import com.kineticassist.backend.dto.request.UpdateStatusRequest;
 import com.kineticassist.backend.dto.service.ProviderProfileDto;
+import com.kineticassist.backend.dto.service.ProviderServiceDto;
+import com.kineticassist.backend.dto.service.ProviderServiceUpdateRequest;
 import com.kineticassist.backend.dto.service.ServiceCategoryDto;
 import com.kineticassist.backend.dto.service.ServiceCategoryRequest;
 import com.kineticassist.backend.dto.user.UpdateProfileRequest;
@@ -22,6 +25,7 @@ import com.kineticassist.backend.exception.ConflictException;
 import com.kineticassist.backend.exception.ForbiddenException;
 import com.kineticassist.backend.exception.NotFoundException;
 import com.kineticassist.backend.repository.*;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +47,7 @@ public class AdminService {
     private final RequestStatusService requestStatusService;
     private final PaymentService paymentService;
     private final AuthService authService;
+    private final PasswordEncoder passwordEncoder;
     private final DtoMapper mapper;
 
     public AdminService(UserRepository userRepository,
@@ -57,6 +62,7 @@ public class AdminService {
                         RequestStatusService requestStatusService,
                         PaymentService paymentService,
                         AuthService authService,
+                        PasswordEncoder passwordEncoder,
                         DtoMapper mapper) {
         this.userRepository = userRepository;
         this.vehicleRepository = vehicleRepository;
@@ -70,6 +76,7 @@ public class AdminService {
         this.requestStatusService = requestStatusService;
         this.paymentService = paymentService;
         this.authService = authService;
+        this.passwordEncoder = passwordEncoder;
         this.mapper = mapper;
     }
 
@@ -129,6 +136,31 @@ public class AdminService {
         return toAdminUserDto(user);
     }
 
+    @Transactional
+    public AdminUserDto createProvider(CreateProviderRequest request) {
+        String email = request.email().trim().toLowerCase();
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new ConflictException("An account with this email already exists");
+        }
+        User provider = new User(request.fullName().trim(), email, request.phone().trim(),
+                passwordEncoder.encode(request.password()), Role.PROVIDER);
+        userRepository.save(provider);
+
+        String skills = request.skills() == null || request.skills().isBlank() ? null : request.skills().trim();
+        String bio = request.bio() == null || request.bio().isBlank() ? null : request.bio().trim();
+        ProviderProfile profile = new ProviderProfile(provider, skills, bio);
+        profile.setVerified(true);
+        providerProfileRepository.save(profile);
+
+        ProviderAvailability availability = new ProviderAvailability(provider);
+        availabilityRepository.save(availability);
+
+        for (ServiceCategory category : categoryRepository.findByActiveTrueOrderByNameAsc()) {
+            providerServiceRepository.save(new ProviderService(provider, category));
+        }
+        return toAdminUserDto(provider);
+    }
+
     @Transactional(readOnly = true)
     public List<AdminUserDto> listProviders(Boolean onlineOnly) {
         return userRepository.findByRole(Role.PROVIDER).stream()
@@ -151,10 +183,70 @@ public class AdminService {
                 .map(provider -> {
                     ProviderProfile profile = providerProfileRepository.findByUserId(provider.getId()).orElse(null);
                     ProviderAvailability availability = availabilityRepository.findByUserId(provider.getId()).orElse(null);
-                    List<ProviderService> services = providerServiceRepository.findByProviderId(provider.getId());
+                    List<ProviderService> services = ensureServiceLinks(provider);
                     long completed = requestRepository.countByProviderIdAndStatus(provider.getId(), RequestStatus.COMPLETED);
                     return mapper.toProviderProfileDto(provider, profile, availability, services, completed);
                 })
+                .toList();
+    }
+
+    @Transactional
+    public AdminUserDto verifyProvider(Long providerId) {
+        User provider = userRepository.findById(providerId)
+                .orElseThrow(() -> new NotFoundException("Provider not found"));
+        if (provider.getRole() != Role.PROVIDER) {
+            throw new BadRequestException("The selected user is not a provider");
+        }
+        ProviderProfile profile = providerProfileRepository.findByUserId(providerId)
+                .orElseGet(() -> providerProfileRepository.save(
+                        new ProviderProfile(provider, "Roadside assistance", null)));
+        profile.setVerified(true);
+        providerProfileRepository.save(profile);
+        provider.setActive(true);
+        userRepository.save(provider);
+        ensureServiceLinks(provider);
+        return toAdminUserDto(provider);
+    }
+
+    @Transactional
+    public ProviderServiceDto updateProviderService(Long providerId, Long categoryId,
+                                                    ProviderServiceUpdateRequest request) {
+        User provider = userRepository.findById(providerId)
+                .orElseThrow(() -> new NotFoundException("Provider not found"));
+        if (provider.getRole() != Role.PROVIDER) {
+            throw new BadRequestException("The selected user is not a provider");
+        }
+        ServiceCategory category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new NotFoundException("Service category not found"));
+        ProviderService link = providerServiceRepository
+                .findByProviderIdAndServiceCategoryId(providerId, categoryId)
+                .orElseGet(() -> new ProviderService(provider, category));
+        link.setActive(request.active());
+        link.setCustomPrice(request.customPrice());
+        return mapper.toProviderServiceDto(providerServiceRepository.save(link));
+    }
+
+    private List<ProviderService> ensureServiceLinks(User provider) {
+        List<ProviderService> links = providerServiceRepository.findByProviderId(provider.getId());
+        boolean hadLinks = !links.isEmpty();
+        java.util.Set<Long> linkedCategoryIds = links.stream()
+                .map(link -> link.getServiceCategory().getId())
+                .collect(java.util.stream.Collectors.toSet());
+        List<ServiceCategory> categories = categoryRepository.findByActiveTrueOrderByNameAsc();
+        List<ProviderService> created = categories.stream()
+                .filter(category -> !linkedCategoryIds.contains(category.getId()))
+                .map(category -> new ProviderService(provider, category))
+                .toList();
+        if (!created.isEmpty()) {
+            if (hadLinks) {
+                created.forEach(link -> link.setActive(false));
+            }
+            providerServiceRepository.saveAll(created);
+            links = new java.util.ArrayList<>(links);
+            links.addAll(created);
+        }
+        return links.stream()
+                .sorted(Comparator.comparing(ps -> ps.getServiceCategory().getName()))
                 .toList();
     }
 
@@ -175,7 +267,11 @@ public class AdminService {
         if (request.active() != null) {
             category.setActive(request.active());
         }
-        return mapper.toCategoryDto(categoryRepository.save(category));
+        ServiceCategory saved = categoryRepository.save(category);
+        for (User provider : userRepository.findByRole(Role.PROVIDER)) {
+            ensureServiceLinks(provider);
+        }
+        return mapper.toCategoryDto(saved);
     }
 
     @Transactional
@@ -317,6 +413,7 @@ public class AdminService {
                 user.getRole().name(), user.isActive(), user.getCreatedAt(), vehicleCount, requestCount,
                 profile == null ? null : profile.getRating(),
                 availability == null ? null : availability.isOnline(),
-                profile == null ? null : profile.getSkills());
+                profile == null ? null : profile.getSkills(),
+                profile == null ? null : profile.isVerified());
     }
 }

@@ -30,6 +30,7 @@ public class AdminProfileActivity extends BaseActivity {
         ((TextView) findViewById(R.id.adminProfileEmail)).setText(tokenManager.getEmail());
         ((TextInputEditText) findViewById(R.id.adminProfileNameInput)).setText(tokenManager.getName());
         ((TextInputEditText) findViewById(R.id.adminProfilePhoneInput)).setText(tokenManager.getPhone());
+        ((TextInputEditText) findViewById(R.id.adminProfileEmailInput)).setText(tokenManager.getEmail());
 
         findViewById(R.id.adminProfileSave).setOnClickListener(v -> save());
         findViewById(R.id.adminProfileLogout).setOnClickListener(v -> confirmLogout());
@@ -48,6 +49,7 @@ public class AdminProfileActivity extends BaseActivity {
                 ((TextView) findViewById(R.id.adminProfileEmail)).setText(data.email);
                 ((TextInputEditText) findViewById(R.id.adminProfileNameInput)).setText(data.fullName);
                 ((TextInputEditText) findViewById(R.id.adminProfilePhoneInput)).setText(data.phone);
+                ((TextInputEditText) findViewById(R.id.adminProfileEmailInput)).setText(data.email);
             }
 
             @Override
@@ -60,17 +62,33 @@ public class AdminProfileActivity extends BaseActivity {
     private void save() {
         String name = value(R.id.adminProfileNameInput);
         String phone = value(R.id.adminProfilePhoneInput);
-        if (name.isEmpty()) {
-            showMessage(getString(R.string.required_fields));
+        String email = value(R.id.adminProfileEmailInput);
+        String currentPassword = value(R.id.adminProfileCurrentPasswordInput);
+        String password = value(R.id.adminProfilePasswordInput);
+        if (name.isEmpty() || email.isEmpty()) {
+            showMessage("Name and email are required.");
+            return;
+        }
+        if (!password.isEmpty() && currentPassword.isEmpty()) {
+            showMessage("Enter your current password to change it.");
+            return;
+        }
+        if (!password.isEmpty() && password.length() < 8) {
+            showMessage("Password must be at least 8 characters.");
             return;
         }
         showLoading("Saving profile…");
-        repository.updateProfile(name, phone, new ApiCallback<>() {
+        repository.updateProfile(name, phone, email, password.isEmpty() ? null : password,
+                currentPassword.isEmpty() ? null : currentPassword, new ApiCallback<>() {
             @Override
             public void onSuccess(UserDto data) {
                 hideLoading();
                 tokenManager.saveName(name);
+                tokenManager.saveEmail(email);
+                ((TextInputEditText) findViewById(R.id.adminProfileCurrentPasswordInput)).setText("");
+                ((TextInputEditText) findViewById(R.id.adminProfilePasswordInput)).setText("");
                 ((TextView) findViewById(R.id.adminProfileName)).setText(name);
+                ((TextView) findViewById(R.id.adminProfileEmail)).setText(email);
                 showMessage("Profile updated.");
             }
 

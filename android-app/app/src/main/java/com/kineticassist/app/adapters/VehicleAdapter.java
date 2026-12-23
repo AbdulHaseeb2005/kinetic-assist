@@ -24,10 +24,17 @@ public class VehicleAdapter extends RecyclerView.Adapter<VehicleAdapter.Holder> 
         void onDelete(VehicleDto vehicle);
 
         void onMakeDefault(VehicleDto vehicle);
+
+        void onSelect(VehicleDto vehicle);
     }
 
     private final List<VehicleDto> items = new ArrayList<>();
     private final Listener listener;
+    private boolean selectMode;
+
+    public void setSelectMode(boolean selectMode) {
+        this.selectMode = selectMode;
+    }
 
     public VehicleAdapter(Listener listener) {
         this.listener = listener;
@@ -59,11 +66,20 @@ public class VehicleAdapter extends RecyclerView.Adapter<VehicleAdapter.Holder> 
         holder.details.setText(details.toString());
         holder.plate.setText(vehicle.plateNumber);
         holder.defaultChip.setVisibility(vehicle.isDefault ? View.VISIBLE : View.GONE);
-        holder.makeDefault.setVisibility(vehicle.isDefault ? View.GONE : View.VISIBLE);
-        holder.makeDefault.setOnClickListener(v -> listener.onMakeDefault(vehicle));
-        holder.edit.setOnClickListener(v -> listener.onEdit(vehicle));
-        holder.delete.setOnClickListener(v -> listener.onDelete(vehicle));
-        holder.itemView.setOnClickListener(v -> listener.onEdit(vehicle));
+        if (selectMode) {
+            holder.makeDefault.setVisibility(View.GONE);
+            holder.edit.setVisibility(View.GONE);
+            holder.delete.setVisibility(View.GONE);
+            holder.itemView.setOnClickListener(v -> listener.onSelect(vehicle));
+        } else {
+            holder.edit.setVisibility(View.VISIBLE);
+            holder.delete.setVisibility(View.VISIBLE);
+            holder.makeDefault.setVisibility(vehicle.isDefault ? View.GONE : View.VISIBLE);
+            holder.makeDefault.setOnClickListener(v -> listener.onMakeDefault(vehicle));
+            holder.edit.setOnClickListener(v -> listener.onEdit(vehicle));
+            holder.delete.setOnClickListener(v -> listener.onDelete(vehicle));
+            holder.itemView.setOnClickListener(v -> listener.onEdit(vehicle));
+        }
     }
 
     @Override

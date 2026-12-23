@@ -86,8 +86,6 @@ public class ProviderDashboardActivity extends BaseActivity {
         findViewById(R.id.providerViewAllRequests).setOnClickListener(v ->
                 startActivity(new Intent(this, IncomingRequestsActivity.class)));
         RoleHome.setupProviderNav(this, findViewById(R.id.bottomNav), R.id.nav_provider_dashboard);
-        loadDashboard();
-        loadProfile();
     }
 
     private String firstName(String name) {

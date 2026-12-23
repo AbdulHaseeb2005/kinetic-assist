@@ -149,7 +149,28 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="20dp"
                 android:padding="6dp"
-                android:text="Not registered as a provider? Contact Administration"
+                android:text="New provider? Create an account"
+                android:textColor="@color/secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/providerResendVerification"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="4dp"
+                android:padding="6dp"
+                android:text="Didn't get the verification email? Resend"
+                android:textColor="@color/secondary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/providerForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:padding="6dp"
+                android:text="Forgot password?"
                 android:textColor="@color/secondary"
                 android:textSize="13sp" />
         </LinearLayout>

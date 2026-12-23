@@ -1,11 +1,14 @@
 package com.kineticassist.app.customer;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -29,6 +32,18 @@ public class SelectServiceActivity extends BaseActivity {
     private VehicleDto selectedVehicle;
     private Button continueButton;
     private long preselectedServiceId;
+    private long preferredVehicleId = -1;
+
+    private final ActivityResultLauncher<Intent> vehiclePicker =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                    long vehicleId = result.getData().getLongExtra("vehicleId", -1);
+                    if (vehicleId > 0) {
+                        preferredVehicleId = vehicleId;
+                        loadDefaultVehicle();
+                    }
+                }
+            });
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -54,11 +69,13 @@ public class SelectServiceActivity extends BaseActivity {
         continueButton.setOnClickListener(v -> continueToDetails());
         continueButton.setEnabled(false);
 
-        findViewById(R.id.selectVehicleChange).setOnClickListener(v ->
-                startActivity(new Intent(this, VehiclesActivity.class)));
+        findViewById(R.id.selectVehicleChange).setOnClickListener(v -> {
+            Intent intent = new Intent(this, VehiclesActivity.class);
+            intent.putExtra("selectMode", true);
+            intent.putExtra("selectedVehicleId", selectedVehicle == null ? -1 : selectedVehicle.id);
+            vehiclePicker.launch(intent);
+        });
 
-        loadServices();
-        loadDefaultVehicle();
     }
 
     private void loadServices() {
@@ -88,7 +105,7 @@ public class SelectServiceActivity extends BaseActivity {
     }
 
     private void loadDefaultVehicle() {
-        long vehicleId = getIntent().getLongExtra("vehicleId", -1);
+        long vehicleId = preferredVehicleId > 0 ? preferredVehicleId : getIntent().getLongExtra("vehicleId", -1);
         repository.vehicles(new ApiCallback<>() {
             @Override
             public void onSuccess(List<VehicleDto> data) {
@@ -113,6 +130,7 @@ public class SelectServiceActivity extends BaseActivity {
                     }
                 }
                 selectedVehicle = chosen;
+                preferredVehicleId = chosen.id;
                 bindVehicle(chosen);
                 updateContinueState();
             }
@@ -157,7 +175,11 @@ public class SelectServiceActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (tokenManager.isLoggedIn() && selectedVehicle == null) {
+        if (!tokenManager.isLoggedIn()) {
+            return;
+        }
+        loadServices();
+        if (selectedVehicle == null) {
             loadDefaultVehicle();
         }
     }

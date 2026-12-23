@@ -58,9 +58,6 @@ public class CustomerHomeActivity extends BaseActivity {
         findViewById(R.id.homeViewAllServices).setOnClickListener(v -> openSelectService(null, null));
 
         updateLocationLabel();
-        loadDashboard();
-        loadVehicles();
-        loadServices();
     }
 
     private String greetingText(String name) {
@@ -190,6 +187,8 @@ public class CustomerHomeActivity extends BaseActivity {
         super.onResume();
         if (tokenManager.isLoggedIn()) {
             loadDashboard();
+            loadVehicles();
+            loadServices();
         }
     }
 }

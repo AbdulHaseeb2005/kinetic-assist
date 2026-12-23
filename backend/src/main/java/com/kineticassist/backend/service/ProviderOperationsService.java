@@ -41,6 +41,7 @@ public class ProviderOperationsService {
     private final PaymentRepository paymentRepository;
     private final RequestStatusService requestStatusService;
     private final PaymentService paymentService;
+    private final AuthService authService;
     private final DtoMapper mapper;
 
     public ProviderOperationsService(ServiceRequestRepository requestRepository,
@@ -51,6 +52,7 @@ public class ProviderOperationsService {
                                      PaymentRepository paymentRepository,
                                      RequestStatusService requestStatusService,
                                      PaymentService paymentService,
+                                     AuthService authService,
                                      DtoMapper mapper) {
         this.requestRepository = requestRepository;
         this.categoryRepository = categoryRepository;
@@ -60,6 +62,7 @@ public class ProviderOperationsService {
         this.paymentRepository = paymentRepository;
         this.requestStatusService = requestStatusService;
         this.paymentService = paymentService;
+        this.authService = authService;
         this.mapper = mapper;
     }
 
@@ -84,6 +87,7 @@ public class ProviderOperationsService {
         profile.setSkills(request.skills());
         profile.setBio(request.bio());
         providerProfileRepository.save(profile);
+        authService.applyCredentials(provider, request.email(), request.password(), request.currentPassword());
         return getProfile(provider);
     }
 
@@ -128,6 +132,10 @@ public class ProviderOperationsService {
 
     @Transactional(readOnly = true)
     public List<ServiceRequestDto> availableRequests(User provider) {
+        ProviderAvailability availability = availabilityRepository.findByUserId(provider.getId()).orElse(null);
+        if (availability == null || !availability.isOnline()) {
+            return List.of();
+        }
         List<Long> categoryIds = providerServiceRepository.findActiveCategoryIdsByProviderId(provider.getId());
         if (categoryIds.isEmpty()) {
             return List.of();
@@ -150,7 +158,12 @@ public class ProviderOperationsService {
         ServiceRequest request = requestRepository.findById(requestId)
                 .orElseThrow(() -> new NotFoundException("Request not found"));
         boolean assignedToMe = request.getProvider() != null && request.getProvider().getId().equals(provider.getId());
-        boolean availableToMe = request.getProvider() == null && request.getStatus() == RequestStatus.PENDING;
+        boolean offersCategory = request.getServiceCategory() != null
+                && providerServiceRepository.existsByProviderIdAndServiceCategoryIdAndActiveTrue(
+                        provider.getId(), request.getServiceCategory().getId());
+        boolean availableToMe = request.getProvider() == null
+                && request.getStatus() == RequestStatus.PENDING
+                && offersCategory;
         if (!assignedToMe && !availableToMe) {
             throw new ForbiddenException("This request is not assigned to you");
         }
@@ -164,6 +177,10 @@ public class ProviderOperationsService {
 
         if (request.getStatus() != RequestStatus.PENDING || request.getProvider() != null) {
             throw new ConflictException("This request has already been assigned to a provider");
+        }
+        ProviderAvailability availability = availabilityRepository.findByUserId(provider.getId()).orElse(null);
+        if (availability == null || !availability.isOnline()) {
+            throw new ConflictException("Go online before accepting requests");
         }
         if (!providerServiceRepository.existsByProviderIdAndServiceCategoryIdAndActiveTrue(
                 provider.getId(), request.getServiceCategory().getId())) {
@@ -297,12 +314,22 @@ public class ProviderOperationsService {
 
     private List<ProviderService> ensureServiceLinks(User provider) {
         List<ProviderService> links = providerServiceRepository.findByProviderId(provider.getId());
-        if (links.isEmpty()) {
-            List<ServiceCategory> categories = categoryRepository.findByActiveTrueOrderByNameAsc();
-            links = categories.stream()
-                    .map(category -> new ProviderService(provider, category))
-                    .toList();
-            providerServiceRepository.saveAll(links);
+        boolean hadLinks = !links.isEmpty();
+        Set<Long> linkedCategoryIds = links.stream()
+                .map(link -> link.getServiceCategory().getId())
+                .collect(java.util.stream.Collectors.toSet());
+        List<ServiceCategory> categories = categoryRepository.findByActiveTrueOrderByNameAsc();
+        List<ProviderService> created = categories.stream()
+                .filter(category -> !linkedCategoryIds.contains(category.getId()))
+                .map(category -> new ProviderService(provider, category))
+                .toList();
+        if (!created.isEmpty()) {
+            if (hadLinks) {
+                created.forEach(link -> link.setActive(false));
+            }
+            providerServiceRepository.saveAll(created);
+            links = new java.util.ArrayList<>(links);
+            links.addAll(created);
         }
         return links.stream()
                 .sorted(Comparator.comparing(ps -> ps.getServiceCategory().getName()))

@@ -27,6 +27,8 @@ public class AdminLoginActivity extends BaseActivity {
         TextInputEditText emailInput = findViewById(R.id.adminEmailInput);
         TextInputEditText passwordInput = findViewById(R.id.adminPasswordInput);
         Button loginButton = findViewById(R.id.adminLoginButton);
+        findViewById(R.id.adminForgotPassword).setOnClickListener(v ->
+                promptForgotPassword(emailInput.getText() == null ? null : emailInput.getText().toString().trim()));
 
         loginButton.setOnClickListener(v -> {
             String email = emailInput.getText() == null ? "" : emailInput.getText().toString().trim();

@@ -36,6 +36,7 @@ public class CustomerService {
     private final ReviewRepository reviewRepository;
     private final PaymentRepository paymentRepository;
     private final ProviderProfileRepository providerProfileRepository;
+    private final ProviderServiceRepository providerServiceRepository;
     private final UserRepository userRepository;
     private final AuthService authService;
     private final DtoMapper mapper;
@@ -49,6 +50,7 @@ public class CustomerService {
                            ReviewRepository reviewRepository,
                            PaymentRepository paymentRepository,
                            ProviderProfileRepository providerProfileRepository,
+                           ProviderServiceRepository providerServiceRepository,
                            UserRepository userRepository,
                            AuthService authService,
                            DtoMapper mapper,
@@ -61,6 +63,7 @@ public class CustomerService {
         this.reviewRepository = reviewRepository;
         this.paymentRepository = paymentRepository;
         this.providerProfileRepository = providerProfileRepository;
+        this.providerServiceRepository = providerServiceRepository;
         this.userRepository = userRepository;
         this.authService = authService;
         this.mapper = mapper;
@@ -177,7 +180,8 @@ public class CustomerService {
         entity.setLatitude(request.latitude());
         entity.setLongitude(request.longitude());
         entity.setImageBase64(request.imageBase64());
-        entity.setEstimatedPrice(category.getBasePrice());
+        entity.setEstimatedPrice(providerServiceRepository.findMinEffectivePrice(category.getId())
+                .orElse(category.getBasePrice()));
         entity.setStatus(RequestStatus.PENDING);
         entity.setCreatedAt(java.time.Instant.now());
 

@@ -20,6 +20,10 @@ public class AdminUserAdapter extends RecyclerView.Adapter<AdminUserAdapter.Hold
 
     public interface Listener {
         void onToggleStatus(AdminUserDto user);
+
+        void onVerify(AdminUserDto user);
+
+        void onManageServices(AdminUserDto user);
     }
 
     private final List<AdminUserDto> items = new ArrayList<>();
@@ -49,8 +53,15 @@ public class AdminUserAdapter extends RecyclerView.Adapter<AdminUserAdapter.Hold
         holder.name.setText(user.fullName);
         holder.email.setText(user.email);
         holder.phone.setText(user.phone == null ? "" : user.phone);
-        DateUtils.applyStatusStyle(holder.status, user.active ? "COMPLETED" : "CANCELLED");
-        holder.status.setText(user.active ? "Active" : "Suspended");
+        boolean pendingVerification = "PROVIDER".equals(user.role)
+                && (user.verified == null || !user.verified);
+        if (pendingVerification) {
+            DateUtils.applyStatusStyle(holder.status, "PENDING");
+            holder.status.setText("Pending");
+        } else {
+            DateUtils.applyStatusStyle(holder.status, user.active ? "COMPLETED" : "CANCELLED");
+            holder.status.setText(user.active ? "Active" : "Suspended");
+        }
 
         StringBuilder stats = new StringBuilder(user.role);
         if ("CUSTOMER".equals(user.role)) {
@@ -64,10 +75,18 @@ public class AdminUserAdapter extends RecyclerView.Adapter<AdminUserAdapter.Hold
             if (user.online != null) {
                 stats.append(user.online ? " • Online" : " • Offline");
             }
+            if (pendingVerification) {
+                stats.append(" • Pending verification");
+            }
         }
         holder.stats.setText(stats.toString());
         holder.action.setText(user.active ? "Suspend" : "Reactivate");
         holder.action.setOnClickListener(v -> listener.onToggleStatus(user));
+        holder.verify.setVisibility(pendingVerification ? View.VISIBLE : View.GONE);
+        holder.verify.setOnClickListener(v -> listener.onVerify(user));
+        boolean isProvider = "PROVIDER".equals(user.role);
+        holder.services.setVisibility(isProvider ? View.VISIBLE : View.GONE);
+        holder.services.setOnClickListener(v -> listener.onManageServices(user));
     }
 
     @Override
@@ -82,6 +101,8 @@ public class AdminUserAdapter extends RecyclerView.Adapter<AdminUserAdapter.Hold
         final TextView status;
         final TextView stats;
         final Button action;
+        final Button verify;
+        final Button services;
 
         Holder(@NonNull View itemView) {
             super(itemView);
@@ -91,6 +112,8 @@ public class AdminUserAdapter extends RecyclerView.Adapter<AdminUserAdapter.Hold
             status = itemView.findViewById(R.id.adminUserStatus);
             stats = itemView.findViewById(R.id.adminUserStats);
             action = itemView.findViewById(R.id.adminUserAction);
+            verify = itemView.findViewById(R.id.adminUserVerify);
+            services = itemView.findViewById(R.id.adminUserServices);
         }
     }
 }

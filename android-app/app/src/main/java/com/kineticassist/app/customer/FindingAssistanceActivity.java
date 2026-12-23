@@ -115,7 +115,7 @@ public class FindingAssistanceActivity extends BaseActivity {
     protected void onStart() {
         super.onStart();
         polling = true;
-        handler.post(poller);
+        handler.postDelayed(poller, 4000);
     }
 
     @Override

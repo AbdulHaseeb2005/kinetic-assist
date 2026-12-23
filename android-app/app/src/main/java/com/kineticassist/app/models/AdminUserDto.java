@@ -14,4 +14,5 @@ public class AdminUserDto {
     public Double rating;
     public Boolean online;
     public String skills;
+    public Boolean verified;
 }

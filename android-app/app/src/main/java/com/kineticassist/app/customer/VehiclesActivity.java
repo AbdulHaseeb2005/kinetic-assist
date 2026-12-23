@@ -24,6 +24,7 @@ public class VehiclesActivity extends BaseActivity {
 
     private final CustomerRepository repository = new CustomerRepository();
     private VehicleAdapter adapter;
+    private boolean selectMode;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -32,7 +33,9 @@ public class VehiclesActivity extends BaseActivity {
             return;
         }
         setContentView(R.layout.activity_vehicles);
-        setupHeader(getString(R.string.my_vehicles), "Linked to QuickAssist Coverage");
+        selectMode = getIntent().getBooleanExtra("selectMode", false);
+        setupHeader(selectMode ? "Select Vehicle" : getString(R.string.my_vehicles),
+                selectMode ? "Tap a vehicle to use it for this request" : "Linked to QuickAssist Coverage");
 
         RecyclerView list = findViewById(R.id.vehiclesList);
         list.setLayoutManager(new LinearLayoutManager(this));
@@ -51,7 +54,16 @@ public class VehiclesActivity extends BaseActivity {
             public void onMakeDefault(VehicleDto vehicle) {
                 makeDefault(vehicle);
             }
+
+            @Override
+            public void onSelect(VehicleDto vehicle) {
+                Intent result = new Intent();
+                result.putExtra("vehicleId", vehicle.id);
+                setResult(RESULT_OK, result);
+                finish();
+            }
         });
+        adapter.setSelectMode(selectMode);
         list.setAdapter(adapter);
 
         findViewById(R.id.vehiclesAddButton).setOnClickListener(v -> openForm(null));

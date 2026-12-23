@@ -3,10 +3,13 @@ package com.kineticassist.app.api;
 import com.kineticassist.app.models.AdminDashboardDto;
 import com.kineticassist.app.models.AdminUserDto;
 import com.kineticassist.app.models.AssignProviderBody;
+import com.kineticassist.app.models.CreateProviderBody;
 import com.kineticassist.app.models.PaymentDto;
 import com.kineticassist.app.models.PaymentStatusBody;
 import com.kineticassist.app.models.ProfileUpdateBody;
 import com.kineticassist.app.models.ProviderProfileDto;
+import com.kineticassist.app.models.ProviderServiceDto;
+import com.kineticassist.app.models.ProviderServiceUpdateBody;
 import com.kineticassist.app.models.ServiceCategoryBody;
 import com.kineticassist.app.models.ServiceCategoryDto;
 import com.kineticassist.app.models.ServiceRequestDto;
@@ -41,8 +44,18 @@ public interface AdminApi {
     @GET("api/admin/providers")
     Call<List<AdminUserDto>> providers(@Query("online") Boolean online);
 
+    @POST("api/admin/providers")
+    Call<AdminUserDto> createProvider(@Body CreateProviderBody body);
+
+    @POST("api/admin/providers/{id}/verify")
+    Call<AdminUserDto> verifyProvider(@Path("id") long id);
+
     @GET("api/admin/provider-profiles")
     Call<List<ProviderProfileDto>> providerProfiles();
+
+    @PUT("api/admin/providers/{id}/services/{categoryId}")
+    Call<ProviderServiceDto> updateProviderService(@Path("id") long id, @Path("categoryId") long categoryId,
+                                                   @Body ProviderServiceUpdateBody body);
 
     @GET("api/admin/services")
     Call<List<ServiceCategoryDto>> services();

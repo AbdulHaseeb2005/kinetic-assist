@@ -17,6 +17,17 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 server:
   address: ${SERVER_ADDRESS:0.0.0.0}
@@ -32,6 +43,11 @@ app:
   seed:
     enabled: ${APP_SEED_ENABLED:false}
     demo-password: ${DEMO_PASSWORD:}
+  public-url: ${APP_PUBLIC_URL:http://localhost:8080}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:${MAIL_USERNAME:}}
+    from-name: ${MAIL_FROM_NAME:Kinetic Assist}
 
 logging:
   level:

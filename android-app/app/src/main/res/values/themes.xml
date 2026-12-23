@@ -19,7 +19,16 @@
         <item name="android:navigationBarColor">@color/white</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowBackground">@color/surface</item>
+        <item name="android:windowAnimationStyle">@style/KineticActivityAnimation</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Kinetic.Dialog</item>
+    </style>
+
+    <style name="KineticActivityAnimation" parent="">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+        <item name="android:taskOpenEnterAnimation">@anim/fade_in</item>
     </style>
 
     <style name="ThemeOverlay.Kinetic.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">

@@ -55,7 +55,18 @@ public class SecurityConfig {
                         .accessDeniedHandler(securityErrorWriter))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/auth/register",
+                                "/api/auth/login",
+                                "/api/auth/provider/register",
+                                "/api/auth/provider/login",
+                                "/api/auth/admin/login",
+                                "/api/auth/forgot-password",
+                                "/api/auth/resend-verification",
+                                "/api/auth/reset-password").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/auth/verify-email",
+                                "/api/auth/reset-password").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/services/**").authenticated()
                         .requestMatchers("/api/customer/**").hasRole("CUSTOMER")
                         .requestMatchers("/api/provider/**").hasRole("PROVIDER")

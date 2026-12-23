@@ -7,5 +7,6 @@ public class UserDto {
     public String phone;
     public String role;
     public boolean active;
+    public boolean emailVerified;
     public String createdAt;
 }

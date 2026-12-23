@@ -33,37 +33,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                app:singleSelection="true">
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipIncomingAll"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="All" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipIncomingMechanic"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mechanic" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipIncomingBattery"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Battery" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipIncomingTowing"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Towing" />
-            </com.google.android.material.chip.ChipGroup>
+                app:singleSelection="true" />
         </LinearLayout>
 
         <FrameLayout
@@ -73,6 +43,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/incomingList"
+                android:layoutAnimation="@anim/layout_rise_up"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"

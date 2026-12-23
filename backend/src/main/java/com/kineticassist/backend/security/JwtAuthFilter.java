@@ -1,6 +1,7 @@
 package com.kineticassist.backend.security;
 
 import com.kineticassist.backend.entity.User;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -10,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -41,15 +43,23 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         String token = header.substring(7);
         try {
-            String email = jwtService.extractEmail(token);
-            User user = (User) userDetailsService.loadUserByUsername(email);
-            if (user.isActive()) {
+            Claims claims = jwtService.parseClaims(token);
+            User user = null;
+            try {
+                user = (User) userDetailsService.loadUserByUsername(claims.getSubject());
+            } catch (UsernameNotFoundException ex) {
+                Number uid = claims.get("uid", Number.class);
+                if (uid != null) {
+                    user = (User) userDetailsService.loadUserById(uid.longValue());
+                }
+            }
+            if (user != null && user.isActive()) {
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
-        } catch (JwtException | IllegalArgumentException ex) {
+        } catch (JwtException | IllegalArgumentException | UsernameNotFoundException ex) {
             // Invalid/expired token: leave the context empty so Spring Security returns 401.
             log.debug("Rejected JWT: {}", ex.getMessage());
         }
