@@ -1,0 +1,6 @@
+# UI design references and documentation are excluded from language stats
+screens/** linguist-documentation
+documentation/** linguist-documentation
+
+*.pptx binary
+*.docx binary
